@@ -15,9 +15,14 @@ window.PORTFOLIO_DATA = {
     timezone: "Africa/Addis_Ababa",
     email: "mihretab8melak@gmail.com",
     phone: "+251903259899",
+    whatsapp: "https://wa.me/251903259899",
+    telegram: "https://t.me/+251903259899",
     linkedin: "https://www.linkedin.com/in/mihretab-melak",
     odooProfile: "https://www.odoo.com/profile/user/9392843",
     github: "https://github.com/Mire8",
+    websiteUrl: "https://mire8.github.io/",
+    qrSvgPath: "assets/portfolio-qr.svg",
+    qrPngPath: "assets/portfolio-qr.png",
     logoPath: "assets/mmelak-logo.jpg",
     portraitPath: "assets/mihretab-portrait.jpg",
   },
@@ -107,11 +112,11 @@ window.PORTFOLIO_DATA = {
       company: "Ethiopian Localization",
       location: "Addis Ababa",
       summary:
-        "Adapting the Odoo 18 ERP platform to Ethiopian commercial regulations and tax codes, and studying integration with the Ministry of Revenue’s e-tax system. Covers database migrations, partner onboarding, and Python/XML platform customization.",
+        "Adapting the Odoo 18 ERP platform to Ethiopian commercial regulations and tax codes, and studying integration with the Ministry of Revenue’s e-tax system. Covers database migrations, partner onboarding, and 17,888 XP (Living Legend rank) across Inventory, PLM, Barcode, Documents, Sign, Appointments, Knowledge, and Rental modules.",
       bullets: [
         "Adapting Odoo 18 ERP workflows to Ethiopian tax codes, invoicing, and commercial regulations.",
         "Evaluating e-tax API integration paths with the Ministry of Revenue alongside database migration strategies.",
-        "Managing partner onboarding, Python/XML module customization, and ERP-to-client API workflows.",
+        "Managing partner onboarding, Python/XML customization, and 100% completion across core Odoo 18 modules (17,888 XP · Living Legend rank).",
       ],
       tags: ["Odoo 18", "Python", "Database migration", "ERP localization", "API integration"],
     },
@@ -367,6 +372,10 @@ window.PORTFOLIO_DATA = {
     issuer: "Odoo S.A.",
     certNumber: "n°0000984910",
     date: "12/26/2025",
+    xp: "17,888 XP",
+    rank: "Living Legend",
+    completedModules:
+      "Inventory · PLM · Barcode · Documents · Sign · Appointments · Knowledge · Rental (100%)",
     profileUrl: "https://www.odoo.com/profile/user/9392843",
   },
 
@@ -374,7 +383,7 @@ window.PORTFOLIO_DATA = {
     {
       when: "12/26/2025",
       title: "Odoo 18 Functional Certification",
-      issuer: "Odoo S.A. · n°0000984910",
+      issuer: "Odoo S.A. · n°0000984910 · 17,888 XP (Living Legend)",
       url: "https://www.odoo.com/profile/user/9392843",
     },
     { when: "2023", title: "Google Associate Android Developer", issuer: "Google" },

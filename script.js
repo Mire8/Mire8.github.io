@@ -347,6 +347,9 @@
         list.appendChild(li);
       });
 
+    document.getElementById("odoo-xp-note").textContent =
+      `${data.odooCertificate.xp} · ${data.odooCertificate.rank} · Completed: ${data.odooCertificate.completedModules}`;
+
     document.getElementById("edu-line").textContent =
       `Education: ${data.education.degree}, ${data.education.school} (${data.education.period}).`;
 
@@ -379,6 +382,87 @@
     const cvBtn = el("a", "cta", "Printable CV");
     cvBtn.href = "cv.html";
     ctas.appendChild(cvBtn);
+
+    const channels = document.getElementById("contact-channels");
+    channels.innerHTML = "";
+    const makeChannel = (href, label, svgPath, external) => {
+      const a = el("a", "channel-chip");
+      a.href = href;
+      if (external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", svgPath);
+      svg.appendChild(path);
+      a.appendChild(svg);
+      a.appendChild(document.createTextNode(label));
+      return a;
+    };
+
+    channels.appendChild(
+      makeChannel(
+        `tel:${p.phone}`,
+        p.phone,
+        "M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z",
+        false
+      )
+    );
+    if (p.whatsapp) {
+      channels.appendChild(
+        makeChannel(
+          p.whatsapp,
+          "WhatsApp",
+          "M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.76 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.21-4.97-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.12.08.7-.16 1.38Z",
+          true
+        )
+      );
+    }
+    if (p.telegram) {
+      channels.appendChild(
+        makeChannel(
+          p.telegram,
+          "Telegram",
+          "M9.78 18.65 10.06 14.2l8.14-7.35c.35-.31-.08-.48-.55-.18L7.6 13.01 3.26 11.65c-.94-.3-.95-.94.2-1.39L20.4 3.74c.78-.34 1.46.19 1.2 1.38l-2.88 13.56c-.21.96-.79 1.2-1.6.75l-4.42-3.26-2.13 2.05c-.24.24-.44.44-.79.43Z",
+          true
+        )
+      );
+    }
+    channels.appendChild(
+      makeChannel(
+        p.linkedin,
+        "LinkedIn",
+        "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.6 4.74 6V21h-4v-5c0-1.2-.02-2.75-1.7-2.75-1.7 0-1.96 1.3-1.96 2.65V21h-4V9.75Z",
+        true
+      )
+    );
+    if (p.github) {
+      channels.appendChild(
+        makeChannel(
+          p.github,
+          "GitHub",
+          "M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z",
+          true
+        )
+      );
+    }
+
+    const qrCard = document.getElementById("contact-qr-card");
+    qrCard.innerHTML = "";
+    const qrFrame = el("div", "qr-frame");
+    const qrImg = document.createElement("img");
+    qrImg.src = p.qrSvgPath;
+    qrImg.alt = `QR code linking to ${p.websiteUrl}`;
+    qrFrame.appendChild(qrImg);
+    qrCard.appendChild(qrFrame);
+    qrCard.appendChild(el("div", "qr-caption", "Scan to open mire8.github.io"));
+    const dlLink = el("a", "qr-download", "Download QR (PNG)");
+    dlLink.href = p.qrPngPath;
+    dlLink.download = "mihretab-portfolio-qr.png";
+    qrCard.appendChild(dlLink);
 
     const tbody = document.getElementById("archive-body");
     tbody.innerHTML = "";
@@ -583,6 +667,7 @@
       document.getElementById("cert-modal-kicker").textContent = c.subtitle;
       document.getElementById("cert-modal-title").textContent = c.title;
       document.getElementById("cert-modal-recipient").textContent = c.recipient;
+      document.getElementById("cert-modal-xp").textContent = `${c.xp} (${c.rank}) · ${c.completedModules}`;
       document.getElementById("cert-modal-num").textContent = c.certNumber;
       document.getElementById("cert-modal-date").textContent = c.date;
       document.getElementById("cert-modal-verify").href = c.profileUrl;

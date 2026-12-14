@@ -1323,6 +1323,107 @@ ul.cards {
   background: var(--acc-bright);
 }
 
+/* Direct Channels + QR Code Card in Contact Section */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+@media (min-width: 640px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr) 186px;
+  }
+}
+
+.channel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.channel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--head);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.channel-chip:hover {
+  border-color: var(--acc);
+  color: var(--acc);
+  transform: translateY(-1px);
+}
+
+.channel-chip svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.qr-card {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.qr-frame {
+  padding: 8px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(224, 169, 59, 0.4);
+  display: inline-flex;
+}
+
+.qr-frame img {
+  width: 132px;
+  height: 132px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.qr-caption {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--mut);
+  line-height: 1.4;
+}
+
+.qr-download {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--acc);
+  border-bottom: 1px solid var(--line-acc);
+}
+
+.qr-download:hover {
+  border-color: var(--acc);
+}
+
+.odoo-xp-note {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--mut);
+}
+
 footer {
   font-size: 0.84rem;
   color: var(--mut);

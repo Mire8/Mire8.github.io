@@ -126,6 +126,43 @@
         padding-bottom: 1.15rem;
         border-bottom: 1px solid var(--line);
         margin-bottom: 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .cv-head-main {
+        min-width: 0;
+        flex: 1 1 320px;
+      }
+
+      .cv-qr {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        flex-shrink: 0;
+      }
+
+      .cv-qr-box {
+        padding: 5px;
+        border-radius: 7px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+      }
+
+      .cv-qr-box img {
+        width: 72px;
+        height: 72px;
+        display: block;
+      }
+
+      .cv-qr span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        color: var(--muted);
       }
 
       h1 {
@@ -314,10 +351,18 @@
 
     <main class="sheet">
       <header class="cv-head">
-        <div class="tibeb" aria-hidden="true"></div>
-        <h1 id="cv-name">Mihretab Melak</h1>
-        <div class="subtitle" id="cv-role">Senior Flutter Developer &amp; Full-Stack Engineer</div>
-        <div class="meta-line" id="cv-meta"></div>
+        <div class="cv-head-main">
+          <div class="tibeb" aria-hidden="true"></div>
+          <h1 id="cv-name">Mihretab Melak</h1>
+          <div class="subtitle" id="cv-role">Senior Flutter Developer &amp; Full-Stack Engineer</div>
+          <div class="meta-line" id="cv-meta"></div>
+        </div>
+        <div class="cv-qr">
+          <div class="cv-qr-box">
+            <img src="assets/portfolio-qr.svg" alt="QR code to https://mire8.github.io/" />
+          </div>
+          <span>mire8.github.io</span>
+        </div>
       </header>
 
       <section>
@@ -374,6 +419,8 @@
           { text: p.location },
           { text: p.phone, href: `tel:${p.phone}` },
           { text: p.email, href: `mailto:${p.email}` },
+          ...(p.whatsapp ? [{ text: "WhatsApp", href: p.whatsapp }] : []),
+          ...(p.telegram ? [{ text: "Telegram", href: p.telegram }] : []),
           ...(p.github ? [{ text: "github.com/Mire8", href: p.github }] : []),
           { text: "linkedin.com/in/mihretab-melak", href: p.linkedin },
           ...(p.odooProfile ? [{ text: "Odoo Profile", href: p.odooProfile }] : []),

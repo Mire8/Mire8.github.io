@@ -168,15 +168,17 @@
               <span class="fi">
                 <span class="ff">
                   <b>Odoo 18 Functional Certification</b>
-                  <small>Odoo S.A. · tap or click to flip</small>
+                  <small>Odoo S.A. · 17,888 XP (Living Legend) · tap to flip</small>
                 </span>
                 <span class="fb">
                   <b>Certificate n° 0000984910</b>
-                  <span>Issued 12/26/2025</span>
-                  <small>Awarded to Mihretab Yihenew Melak</small>
+                  <span>Issued 12/26/2025 · 17,888 XP</span>
+                  <small>Inventory, PLM, Barcode, Documents, Sign, Rental (100%)</small>
                 </span>
               </span>
             </button>
+
+            <p class="odoo-xp-note" id="odoo-xp-note"></p>
 
             <div class="cert-actions">
               <button class="lnk" id="open-cert-modal-btn" type="button">
@@ -203,10 +205,16 @@
         <section id="contact" aria-label="Contact">
           <h2 class="sh">Contact</h2>
           <p>
-            I’m open to Senior Flutter Developer roles, remote or in Addis Ababa. Happy to walk
-            through production architecture, state management, or live code on a call.
+            I’m open to Senior Flutter Developer roles, remote or in Addis Ababa. Reach me directly
+            by phone, WhatsApp, Telegram, email, or scan the QR code to open this site anywhere.
           </p>
-          <div class="cta-group" id="contact-ctas"></div>
+          <div class="contact-layout">
+            <div>
+              <div class="cta-group" id="contact-ctas"></div>
+              <div class="channel-row" id="contact-channels"></div>
+            </div>
+            <div class="qr-card" id="contact-qr-card"></div>
+          </div>
         </section>
 
         <footer>
@@ -255,6 +263,7 @@
               <div class="cert-kicker">Presented to</div>
               <div class="cert-recipient" id="cert-modal-recipient">Mihretab Yihenew Melak</div>
               <div class="cert-kicker">by Odoo S.A. for successfully completing this certification.</div>
+              <div class="cert-kicker" id="cert-modal-xp" style="margin-top: 8px; color: #714b67"></div>
             </div>
 
             <div class="cert-seal">
