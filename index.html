@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mihretab Melak — Senior Flutter Developer &amp; Full-Stack Engineer</title>
+    <meta
+      name="description"
+      content="Mihretab Melak (MMELAK CREATIVES) is a Senior Flutter Developer & Full-Stack Engineer in Addis Ababa building fast, secure fintech apps, cloud infrastructure, and Odoo 18 ERP localizations."
+    />
+    <meta name="theme-color" content="#0d1020" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+
+    <div class="top-tools">
+      <button class="tool-pill" id="cmd-open-btn" type="button" aria-label="Open quick menu">
+        ⌘K
+      </button>
+      <button
+        class="tool-pill tg"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch between dark and light theme"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a9 9 0 1 0 0 18V3Z" />
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="wrap">
+      <!-- LEFT STICKY SIDEBAR -->
+      <header class="side">
+        <div>
+          <div class="brand-row">
+            <img src="assets/mmelak-logo.jpg" alt="MMELAK CREATIVES" />
+            <span>MMELAK CREATIVES</span>
+          </div>
+
+          <div class="id-head">
+            <img src="assets/mihretab-portrait.jpg" alt="Mihretab Melak" class="portrait" />
+            <div>
+              <h1><a href="#top" id="top">Mihretab Melak</a></h1>
+              <p class="role" id="profile-role">Senior Flutter Developer &amp; Full-Stack Engineer</p>
+            </div>
+          </div>
+
+          <p class="tag" id="profile-tagline"></p>
+          <div class="tibeb" aria-hidden="true"></div>
+
+          <nav class="side-nav" aria-label="Sections">
+            <ul>
+              <li><a class="nl" href="#about"><i></i>About</a></li>
+              <li><a class="nl" href="#experience"><i></i>Experience</a></li>
+              <li><a class="nl" href="#work"><i></i>Selected work</a></li>
+              <li><a class="nl" href="#certifications"><i></i>Certifications</a></li>
+              <li><a class="nl" href="#contact"><i></i>Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="side-contact">
+          <div class="contact-line" id="side-contact-line"></div>
+          <ul class="soc" id="side-socials" aria-label="Links"></ul>
+        </div>
+      </header>
+
+      <!-- MAIN SCROLLING CONTENT -->
+      <main id="content">
+        <!-- 3D FLUTTER PHONE STAGE + COUNTING STATS -->
+        <div class="hero">
+          <div class="stage">
+            <span class="chip c1">Flutter</span>
+            <span class="chip c2">Dart</span>
+            <span class="chip c3">Riverpod</span>
+            <span class="chip c4">Firebase</span>
+
+            <div class="phone" id="phone-tilt">
+              <div class="scr">
+                <i class="nch" aria-hidden="true"></i>
+                <div class="hi">
+                  <span>Welcome back</span>
+                  <span style="color: #e0a93b; font-size: 10px">Flutter UI</span>
+                </div>
+                <div class="bal"><small>ETB</small><span data-to="48250">48,250</span></div>
+                <div class="pay">
+                  <button type="button" data-action="Send transfer">Send</button>
+                  <button type="button" data-action="Payment request">Request</button>
+                  <button type="button" data-action="Mobile top-up">Top up</button>
+                </div>
+                <div class="txs">
+                  <div class="tx"><span>Coffee, Tomoca</span><b>−85</b></div>
+                  <div class="tx"><span>Salary</span><b>+32,000</b></div>
+                  <div class="tx"><span>Mobile top-up</span><b>−50</b></div>
+                </div>
+                <div class="bio-status" id="bio-status">Tap biometric sensor to test</div>
+                <button
+                  class="bio"
+                  id="bio-btn"
+                  type="button"
+                  aria-label="Test biometric authentication animation"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 4a7 7 0 0 1 7 7v2M5 11a7 7 0 0 1 3-5.7M8 21c1-2 1-4 1-6a3 3 0 0 1 6 0c0 2 .3 4 1 6M12 11v4"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <span class="cap">Demo screen made for this page, not a client app.</span>
+          </div>
+
+          <div class="stats" id="hero-stats"></div>
+        </div>
+
+        <!-- SKILLS MARQUEE -->
+        <div class="marq" aria-label="Skills">
+          <div class="mt" id="marquee-track"></div>
+        </div>
+
+        <!-- ABOUT -->
+        <section id="about" aria-label="About">
+          <h2 class="sh">About</h2>
+          <div id="about-copy"></div>
+          <div class="readiness-grid" id="readiness-grid"></div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" aria-label="Experience">
+          <h2 class="sh">Experience</h2>
+          <ol class="list" id="experience-list"></ol>
+          <div class="links-row">
+            <a class="lnk" href="cv.html">Open printable CV</a>
+            <a class="lnk" href="#archive">View all work archive →</a>
+          </div>
+        </section>
+
+        <!-- SELECTED WORK (WITH ARCHITECTURE & DART DRAWERS) -->
+        <section id="work" aria-label="Selected work">
+          <h2 class="sh">Selected work</h2>
+          <ul class="cards" id="selected-work-list"></ul>
+        </section>
+
+        <!-- CERTIFICATIONS & STACK -->
+        <section id="certifications" aria-label="Certifications">
+          <h2 class="sh">Certifications &amp; Stack</h2>
+
+          <div class="flip-wrap">
+            <button
+              class="flip"
+              id="odoo-flip"
+              type="button"
+              aria-pressed="false"
+              aria-label="Odoo 18 Functional Certification. Press to flip the card and see the certificate details."
+            >
+              <span class="fi">
+                <span class="ff">
+                  <b>Odoo 18 Functional Certification</b>
+                  <small>Odoo S.A. · tap or click to flip</small>
+                </span>
+                <span class="fb">
+                  <b>Certificate n° 0000984910</b>
+                  <span>Issued 12/26/2025</span>
+                  <small>Awarded to Mihretab Yihenew Melak</small>
+                </span>
+              </span>
+            </button>
+
+            <div class="cert-actions">
+              <button class="lnk" id="open-cert-modal-btn" type="button">
+                View full certificate
+              </button>
+              <a
+                class="lnk"
+                id="odoo-verify-inline"
+                href="https://www.odoo.com/profile/user/9392843"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Verify on Odoo Profile ↗
+              </a>
+            </div>
+          </div>
+
+          <ul class="cards" id="certs-list"></ul>
+          <p style="margin-top: 16px" id="edu-line"></p>
+          <div class="stack-table" id="stack-table"></div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" aria-label="Contact">
+          <h2 class="sh">Contact</h2>
+          <p>
+            I’m open to Senior Flutter Developer roles, remote or in Addis Ababa. Happy to walk
+            through production architecture, state management, or live code on a call.
+          </p>
+          <div class="cta-group" id="contact-ctas"></div>
+        </section>
+
+        <footer>
+          <p id="footer-copy"></p>
+        </footer>
+      </main>
+
+      <!-- ARCHIVE SUB-VIEW -->
+      <div class="view" id="archive" hidden>
+        <p><a class="lnk" href="#about">← Back to home</a></p>
+        <h2 class="vt">All work</h2>
+        <table class="arc">
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>Project</th>
+              <th class="hm">Made at</th>
+              <th class="hm">Built with</th>
+            </tr>
+          </thead>
+          <tbody id="archive-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ODOO 18 CERTIFICATE MODAL -->
+    <div
+      class="modal-backdrop"
+      id="cert-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cert-modal-title"
+    >
+      <div class="cert-modal">
+        <div class="cert-modal-inner">
+          <div class="cert-modal-top">
+            <div>
+              <span class="cert-kicker" id="cert-modal-kicker">Certificate of Achievement</span>
+              <h3 class="cert-modal-title" id="cert-modal-title">Odoo 18 Functional Certification</h3>
+            </div>
+            <span class="cert-odoo-logo">odoo</span>
+          </div>
+
+          <div class="cert-modal-footer">
+            <div>
+              <div class="cert-kicker">Presented to</div>
+              <div class="cert-recipient" id="cert-modal-recipient">Mihretab Yihenew Melak</div>
+              <div class="cert-kicker">by Odoo S.A. for successfully completing this certification.</div>
+            </div>
+
+            <div class="cert-seal">
+              <span>Certification</span>
+              <strong id="cert-modal-num">n°0000984910</strong>
+              <span style="margin-top: 4px">Date</span>
+              <strong id="cert-modal-date">12/26/2025</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-modal-bar">
+          <a
+            id="cert-modal-verify"
+            href="https://www.odoo.com/profile/user/9392843"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Verify on Odoo Profile ↗
+          </a>
+          <button class="cert-close-btn" id="cert-modal-close" type="button">Close (Esc)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMAND PALETTE (⌘K) -->
+    <div
+      class="modal-backdrop"
+      id="cmd-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Quick command menu"
+    >
+      <div class="cmd-dialog">
+        <input
+          class="cmd-input"
+          id="cmd-input"
+          type="text"
+          placeholder="Type a command, section, or action..."
+          autocomplete="off"
+        />
+        <div class="cmd-list" id="cmd-list"></div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
