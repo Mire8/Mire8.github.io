@@ -18,6 +18,7 @@ window.PORTFOLIO_DATA = {
     whatsapp: "https://wa.me/251903259899",
     telegram: "https://t.me/+251903259899",
     linkedin: "https://www.linkedin.com/in/mihretab-melak",
+    x: "", // Add your X handle URL once claimed, e.g. "https://x.com/miredart"
     odooProfile: "https://www.odoo.com/profile/user/9392843",
     github: "https://github.com/Mire8",
     websiteUrl: "https://mire8.github.io/",
