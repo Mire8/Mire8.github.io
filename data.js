@@ -26,33 +26,27 @@ window.PORTFOLIO_DATA = {
     qrPngPath: "assets/portfolio-qr.png",
     logoPath: "assets/mmelak-logo.jpg",
     portraitPath: "assets/mihretab-portrait.jpg",
+    openToWork: true,
   },
 
   aboutParagraphs: [
-    "Hi, I’m Mihretab. I’m a Senior Flutter Developer and Full-Stack Engineer in Addis Ababa who builds mobile money, payments, and banking apps used by millions of people. I care about the details that make a finance app feel trustworthy: quick settlement, solid authentication, and an interface that never gets in the way.",
-    "Today I’m a Senior Flutter Developer at TEFER, where I architect an AI-assisted fintech app and run its release pipeline to the App Store and Google Play. Before that I shipped features for Safaricom Ethiopia’s M-Pesa, PalmPay, and Chapa, and helped run the AWS and Azure cloud behind Ethiopia’s national payment platform.",
-    "I’m also Odoo 18 Functional certified and a Google Associate Android Developer. Right now I’m adapting Odoo ERP to Ethiopian tax and commercial regulations—including database migrations and Ministry of Revenue e-tax API studies—while exploring AI-assisted workflows with Cursor and LM Studio.",
+    "Hi, I’m Mihretab. I’m a Senior Flutter Developer and Full-Stack Engineer in Addis Ababa who builds mobile apps, websites, and business systems. I care about the details that make software feel trustworthy: solid authentication, clean architecture, and an interface that never gets in the way.",
+    "I’m also Odoo 18 Functional certified. As CTO at Twinkle PLC I adapted Odoo ERP to Ethiopian tax and commercial regulations, including database migrations and Ministry of Revenue e-tax API studies. I’m also exploring AI-assisted workflows with Cursor and LM Studio.",
     "Away from the screen I enjoy car mechanics and electrical troubleshooting, ancient history, and how mobile networks work. I’m looking for my next Flutter role, so if you’re hiring, let’s talk.",
   ],
 
   heroStats: [
     {
-      to: 5,
+      to: 17888,
       prefix: "",
-      suffix: "M+",
-      label: "users reached by my M-Pesa features",
+      suffix: "",
+      label: "Odoo XP, Living Legend rank",
     },
     {
-      to: 2,
-      prefix: "$",
-      suffix: "M+",
-      label: "processed through the TEFER fintech app",
-    },
-    {
-      to: 200,
+      to: 8,
       prefix: "",
-      suffix: "+",
-      label: "businesses on the Chapa payment APIs",
+      suffix: "",
+      label: "Odoo 18 modules completed at 100%",
     },
   ],
 
@@ -68,7 +62,7 @@ window.PORTFOLIO_DATA = {
     "Auth0",
     "GitHub Actions",
     "AWS",
-    "Azure (AZ-104)",
+    "Azure",
     "GCP",
     "Terraform",
     "CloudFormation",
@@ -107,23 +101,53 @@ window.PORTFOLIO_DATA = {
   // Chronological experience (used in Experience section & CV)
   experience: [
     {
-      id: "odoo-localization",
-      when: "Now",
-      role: "Odoo Developer",
-      company: "Ethiopian Localization",
+      id: "twinkle-exp",
+      when: "2025 — 2026",
+      role: "CTO",
+      company: "Twinkle PLC",
       location: "Addis Ababa",
       summary:
-        "Adapting the Odoo 18 ERP platform to Ethiopian commercial regulations and tax codes, and studying integration with the Ministry of Revenue’s e-tax system. Covers database migrations, partner onboarding, and 17,888 XP (Living Legend rank) across Inventory, PLM, Barcode, Documents, Sign, Appointments, Knowledge, and Rental modules.",
+        "Led technology at Twinkle PLC and built Tarik, a short-episode streaming app for series told in episodes under ten minutes, with a home feed and continue watching, series pages with per-episode progress and offline downloads, and a player that works in portrait and landscape with autoplay to the next episode.",
       bullets: [
-        "Adapting Odoo 18 ERP workflows to Ethiopian tax codes, invoicing, and commercial regulations.",
-        "Evaluating e-tax API integration paths with the Ministry of Revenue alongside database migration strategies.",
-        "Managing partner onboarding, Python/XML customization, and 100% completion across core Odoo 18 modules (17,888 XP · Living Legend rank).",
+        "Led Twinkle PLC’s technology direction, architecture and stack choices as CTO.",
+        "Built Tarik, a Flutter streaming app for short-episode series, with a home feed, continue watching, per-episode progress and offline downloads.",
+        "Built the video player with HLS streaming, portrait and landscape playback, and autoplay to the next episode.",
+      ],
+      tags: ["Leadership", "Flutter", "video_player", "HLS streaming", "Offline downloads", "Riverpod"],
+    },
+    {
+      id: "odoo-localization",
+      when: "2025 — 2026",
+      role: "Odoo Developer",
+      company: "Twinkle PLC",
+      location: "Addis Ababa",
+      summary:
+        "Adapted the Odoo 18 ERP platform to Ethiopian commercial regulations and tax codes, and studied integration with the Ministry of Revenue’s e-tax system. Covered database migrations, partner onboarding, and 17,888 XP (Living Legend rank) across Inventory, PLM, Barcode, Documents, Sign, Appointments, Knowledge, and Rental modules.",
+      bullets: [
+        "Adapted Odoo 18 ERP workflows to Ethiopian tax codes, invoicing, and commercial regulations.",
+        "Evaluated e-tax API integration paths with the Ministry of Revenue alongside database migration strategies.",
+        "Managed partner onboarding, Python/XML customization, and 100% completion across core Odoo 18 modules (17,888 XP · Living Legend rank).",
       ],
       tags: ["Odoo 18", "Python", "Database migration", "ERP localization", "API integration"],
     },
     {
+      id: "omotic-exp",
+      when: "2025",
+      role: "Odoo Integration Developer",
+      company: "Omotic PLC",
+      location: "Addis Ababa · Odoo integration",
+      summary:
+        "Integrated M-Pesa mobile money and the Chapa payment gateway into Omotic PLC’s Odoo, so customer payments are captured as Odoo payment transactions and reconciled against invoices and sales orders.",
+      bullets: [
+        "Built custom Odoo payment provider modules in Python and XML connecting M-Pesa and Chapa to Omotic PLC’s Odoo checkout and invoicing.",
+        "Handled M-Pesa payment callbacks and Chapa webhooks to verify transactions and post payments in Odoo Accounting.",
+        "Automated reconciliation of M-Pesa and Chapa payments against Odoo invoices, sales orders and payment journals.",
+      ],
+      tags: ["Odoo", "Python", "XML", "M-Pesa API", "Chapa API", "Payment integration"],
+    },
+    {
       id: "tefer-exp",
-      when: "2022 — Present",
+      when: "2022 — 2024",
       role: "Senior Flutter Developer",
       company: "TEFER",
       location: "Fintech",
@@ -137,68 +161,11 @@ window.PORTFOLIO_DATA = {
       tags: ["Flutter", "Dart", "Bloc", "Auth0", "GitHub Actions", "ML Credit Scoring"],
     },
     {
-      id: "etswitch-exp",
-      when: "2024",
-      role: "Cloud Engineer",
-      company: "Et-Switch & PaywayET",
-      location: "National Payment Infrastructure",
-      summary:
-        "Designed and ran scalable AWS and Azure cloud infrastructure for Ethiopia’s national payment platform at 98% uptime. Led cloud migrations, automated CI/CD, implemented enterprise security frameworks, optimized resource allocation, and mentored junior engineers.",
-      bullets: [
-        "Designed and deployed scalable AWS and Azure infrastructure for Ethiopia’s national payment platform, maintaining 98% uptime.",
-        "Led cloud migration initiatives, automated CI/CD pipelines, and implemented enterprise security frameworks.",
-        "Collaborated with engineering teams to optimize cloud resource allocation and mentored junior engineers.",
-      ],
-      tags: ["AWS", "Azure", "Terraform", "CloudFormation", "CI/CD", "Security"],
-    },
-    {
-      id: "mpesa-exp",
-      when: "2023 — 2024",
-      role: "Senior Application Developer",
-      company: "Safaricom Ethiopia (M-Pesa)",
-      location: "Remote · Fintech",
-      summary:
-        "Built real-time mobile money transaction features on Flutter and Firebase Firestore serving over 5 million users. Integrated biometric authentication (-25% fraud) and modernized legacy USSD workflows into Flutter screens (-40% cost).",
-      bullets: [
-        "Developed real-time mobile money transaction features using Flutter and Firebase Firestore, serving over 5 million users.",
-        "Reduced fraud by 25% via biometric authentication integration and modernized legacy USSD workflows into Flutter, achieving a 40% cost reduction.",
-      ],
-      tags: ["Flutter", "Firebase Firestore", "Riverpod", "Biometric auth", "USSD migration"],
-    },
-    {
-      id: "palmpay-exp",
-      when: "2022 — 2023",
-      role: "Application Developer, Contract",
-      company: "PalmPay",
-      location: "Contract · Fintech",
-      summary:
-        "Unified separate Android and iOS merchant apps into a single Flutter codebase (+35% faster feature deployment) and secured cross-border payments with tokenization under strict PCI-DSS compliance.",
-      bullets: [
-        "Unified separate Android and iOS merchant applications into a single Flutter codebase, accelerating feature deployment by 35%.",
-        "Secured cross-border payments through tokenization while maintaining strict PCI-DSS compliance.",
-      ],
-      tags: ["Flutter", "Bloc", "Tokenization", "PCI-DSS", "Cross-border payments"],
-    },
-    {
-      id: "chapa-exp",
-      when: "2022",
-      role: "Application Developer",
-      company: "Chapa",
-      location: "Addis Ababa · Fintech",
-      summary:
-        "Built Flutter payment gateway APIs for 200+ businesses, cutting settlement from 24 hours to under 5 minutes using WebSockets, with 98% uptime backed by biometric + SMS OTP multi-factor authentication.",
-      bullets: [
-        "Built Flutter-based payment gateway APIs for 200+ businesses, cutting settlement times from 24 hours to under 5 minutes using WebSockets.",
-        "Achieved 98% system uptime by implementing multi-factor authentication with biometrics and SMS one-time passwords (OTP).",
-      ],
-      tags: ["Flutter", "WebSockets", "SMS OTP", "Biometrics", "Payment APIs"],
-    },
-    {
       id: "design-exp",
       when: "2022 — 2024",
       role: "Web & Graphic Designer",
-      company: "CleverCoolingSolutions & ICE Addis (Partner)",
-      location: "United Kingdom / Ethiopia",
+      company: "CleverCoolingSolutions",
+      location: "United Kingdom · Remote",
       summary:
         "Designed interactive UI/UX prototypes in Figma increasing user retention, revamped client websites using HTML, CSS, and JavaScript for faster load speed and SEO, and built SEO-optimized WordPress sites.",
       bullets: [
@@ -213,130 +180,70 @@ window.PORTFOLIO_DATA = {
   // Selected Deep-Dive Projects with Architecture Flow + Syntax-Highlighted Code
   selectedWork: [
     {
-      id: "tefer",
-      when: "TEFER · 2022 — Present",
-      title: "AI credit-scoring fintech app",
-      summary:
-        "A Flutter app that scores credit risk with machine learning, has processed over $2M in transactions, and cut fraud risk by 25%. Legacy banking flows moved to a single Flutter codebase, trimming development overhead by 40% and improving UI/UX performance by 35%.",
-      architectureNote:
-        "Feature-first Clean Architecture using Bloc state machines. Auth0 manages token rotation while GitHub Actions automates App Store & Google Play compliance.",
-      flow: ["Flutter Adaptive UI", "CreditCheckBloc", "ML Risk Engine", "Auth0 Guard", "Store CI/CD"],
-      tags: ["Flutter", "Dart", "Bloc", "ML Credit Scoring", "Auth0"],
-      codeLabel: "lib/features/credit/bloc/credit_check_bloc.dart",
-      snippet: `class CreditCheckBloc extends Bloc<CreditEvent, CreditState> {
-  CreditCheckBloc(this._scorer, this._ledgerRepo) : super(CreditInitial()) {
-    on<EvaluateEligibility>((event, emit) async {
-      emit(CreditEvaluating());
-      final score = await _scorer.evaluateRisk(event.applicantId);
-      if (score.isWithinRiskThreshold) {
-        final tx = await _ledgerRepo.authorize(event.amount, score.token);
-        emit(CreditApproved(score: score, reference: tx.id));
-        return;
-      }
-      emit(CreditReviewRequired(reason: score.flagReason));
-    });
-  }
-}`,
-    },
-    {
-      id: "mpesa",
-      when: "Safaricom Ethiopia · 2023 — 2024",
-      title: "Real-time M-Pesa mobile money & USSD migration",
-      summary:
-        "Real-time mobile money transaction flows on Flutter and Firebase Firestore serving 5M+ users, paired with hardware biometric sign-in (-25% fraud) and USSD workflow modernization (-40% cost).",
-      architectureNote:
-        "Reactive Firestore listeners bridged through Riverpod stream providers keep wallet activity synchronized on variable networks behind biometric confirmation.",
-      flow: ["Flutter Wallet UI", "Biometric Gate", "Riverpod Stream", "Firestore Sync", "USSD Replaced"],
-      tags: ["Flutter", "Firebase Firestore", "Riverpod", "Biometric Auth"],
-      codeLabel: "lib/features/wallet/providers/tx_stream_provider.dart",
-      snippet: `final walletTxStreamProvider =
-    StreamProvider.autoDispose.family<List<WalletTx>, String>((ref, uid) {
-  return ref
-      .watch(firestoreProvider)
-      .collection('wallets/$uid/transactions')
-      .orderBy('timestamp', descending: true)
-      .limit(20)
-      .snapshots()
-      .map((snap) => snap.docs.map(WalletTx.fromFirestore).toList());
-});`,
-    },
-    {
-      id: "chapa",
-      when: "Chapa · 2022",
-      title: "Instant WebSocket settlement gateway",
-      summary:
-        "Moved merchant settlement from 24 hours to under 5 minutes across 200+ businesses by streaming payment confirmation over WebSockets with biometric and SMS OTP multi-factor sign-in.",
-      architectureNote:
-        "Persistent WebSocket streams replace slow polling loops for instant settlement telemetry, gated by dual-factor biometric + SMS OTP verification.",
-      flow: ["Merchant Checkout", "Biometric + SMS OTP", "Gateway API", "WebSocket Stream", "<5m Settlement"],
-      tags: ["Flutter", "WebSockets", "Payments", "SMS OTP"],
-      codeLabel: "lib/features/settlement/ws_settlement_client.dart",
-      snippet: `void subscribeSettlement(String merchantId) {
-  _channel = WebSocketChannel.connect(
-    Uri.parse('wss://gateway.example/ws/$merchantId'),
-  );
-  _channel.stream.listen((raw) {
-    final event = SettlementEvent.fromJson(jsonDecode(raw));
-    if (event.requiresMfa) _mfaCoordinator.verifyBiometricAndOtp();
-    _eventsController.add(event);
-  });
-}`,
-    },
-    {
-      id: "palmpay",
-      when: "PalmPay · 2022 — 2023",
-      title: "One Flutter codebase for Android & iOS merchant apps",
-      summary:
-        "Consolidated two native merchant apps into a single Flutter project, accelerating feature releases by 35% while securing cross-border payments through PCI-DSS tokenization.",
-      architectureNote:
-        "Shared domain rules eliminated iOS/Android release drift while card inputs are exchanged immediately for vault tokens so raw card data never persists locally.",
-      flow: ["1 Flutter Codebase", "iOS + Android Parity", "Ephemeral Input", "Vault Tokenizer", "PCI-DSS Gateway"],
-      tags: ["Flutter", "Bloc", "Tokenization", "PCI-DSS"],
-      codeLabel: "lib/features/checkout/tokenized_gateway.dart",
-      snippet: `Future<PaymentReceipt> chargeCrossBorder(CardInput input, Money amount) async {
-  // Exchange sensitive card details immediately for a vault token
-  final token = await _vault.tokenize(input.ephemeralPayload());
-  return _gateway.authorizeToken(
-    paymentToken: token.id,
-    amount: amount,
-    standard: ComplianceStandard.pciDss,
-  );
-}`,
-    },
-    {
       id: "odoo",
-      when: "Odoo 18 · Now",
+      when: "Twinkle PLC · 2025 — 2026",
       title: "Odoo ERP localization for Ethiopian businesses",
       summary:
-        "Adapting Odoo 18 to Ethiopian tax codes and commercial regulations, handling database migrations, and studying API integration with the Ministry of Revenue’s e-tax system.",
+        "Adapted Odoo 18 to Ethiopian tax codes and commercial regulations, handled database migrations, and studied API integration with the Ministry of Revenue’s e-tax system.",
       architectureNote:
         "Custom Python/XML localization modules map Ethiopian tax rules and partner onboarding onto Odoo 18 models with clean REST/JSON-RPC boundaries.",
       flow: ["Odoo 18 Core", "Ethiopian Tax Rules", "DB Migration", "Python/XML Module", "e-Tax API Study"],
       tags: ["Odoo 18", "Python", "ERP localization", "API integration"],
-      codeLabel: "addons/l10n_et_etax/models/account_move.py",
-      snippet: `class AccountMove(models.Model):
-    _inherit = "account.move"
+    },
+    {
+      id: "tarik",
+      when: "Twinkle PLC · 2025",
+      title: "Tarik: short-episode streaming app",
+      summary:
+        "A streaming app for series told in episodes under ten minutes: a home feed with continue watching, series pages with per-episode progress and offline downloads, and a player that works in portrait and landscape with autoplay to the next episode.",
+      tags: ["Flutter", "video_player", "HLS streaming", "Offline downloads", "Riverpod"],
+      image: "assets/work-tarik.jpg",
+      imageAlt: "Three phone screens of the Tarik app: home feed, series episodes, and video player",
+      imageNote: "Screens recreated for this portfolio. Photos from Unsplash.",
+    },
+  ],
 
-    def action_prepare_etax_payload(self):
-        self.ensure_one()
-        return {
-            "invoice_ref": self.name,
-            "tin": self.company_id.vat,
-            "currency": self.currency_id.name,
-            "amount_total": self.amount_total,
-        }`,
+  // Concept projects: original designs, not client work
+  concepts: [
+    {
+      id: "gebeya",
+      when: "Concept · 2026",
+      title: "Gebeya: e-commerce app",
+      summary:
+        "An online shop designed for Addis Ababa shoppers: product discovery by category, a product page with size and color selection, and a checkout that supports mobile money, card, and cash on delivery, with prices in ETB.",
+      tags: ["Flutter", "Riverpod", "Firebase", "Clean Architecture", "UI/UX"],
+      image: "assets/concept-gebeya.jpg",
+      imageAlt: "Three phone screens of the Gebeya concept app: home, product detail, and checkout",
+    },
+    {
+      id: "fetan",
+      when: "Concept · 2026",
+      title: "Fetan: food delivery app",
+      summary:
+        "A food delivery app for Addis Ababa: browse nearby restaurants by cuisine, build a basket from the menu, and follow the rider live on a map with order status from confirmed to delivered.",
+      tags: ["Flutter", "Bloc", "Google Maps", "WebSockets", "Push notifications"],
+      image: "assets/concept-fetan.jpg",
+      imageAlt: "Three phone screens of the Fetan concept app: restaurant discovery, menu and basket, and live order tracking",
+    },
+    {
+      id: "tikete",
+      when: "Concept · 2026",
+      title: "Tikete: event ticketing app",
+      summary:
+        "An events app for Addis Ababa: discover concerts and comedy nights, pick seats on an interactive venue map with VIP and taken seats marked, and keep a QR ticket that works offline and can be transferred.",
+      tags: ["Flutter", "Bloc", "CustomPainter", "QR tickets", "Offline storage"],
+      image: "assets/concept-tikete.jpg",
+      imageAlt: "Three phone screens of the Tikete concept app: event discovery, seat map, and QR ticket",
     },
   ],
 
   // Full Archive Table
   archive: [
-    { when: "Now", project: "Odoo for Ethiopian businesses", org: "Odoo localization", stack: "Odoo 18, Python, DB migration" },
-    { when: "2024", project: "Cloud for the national payment platform", org: "Et-Switch & PaywayET", stack: "AWS, Azure, Terraform" },
-    { when: "2023 — 2024", project: "Real-time M-Pesa transactions", org: "Safaricom Ethiopia", stack: "Flutter, Firestore, Riverpod" },
-    { when: "2022 — Now", project: "AI credit-scoring fintech app", org: "TEFER", stack: "Flutter, Dart, Bloc, Auth0" },
-    { when: "2022 — 2023", project: "One-codebase merchant app", org: "PalmPay", stack: "Flutter, Tokenization, PCI-DSS" },
-    { when: "2022", project: "Instant settlement gateway", org: "Chapa", stack: "Flutter, WebSockets, OTP" },
-    { when: "2022 — 2024", project: "Websites and Figma prototypes", org: "CleverCoolingSolutions & ICE Addis", stack: "Figma, HTML/CSS/JS, WordPress" },
+    { when: "2025 — 2026", project: "Odoo for Ethiopian businesses", org: "Twinkle PLC", stack: "Odoo 18, Python, DB migration" },
+    { when: "2025", project: "Tarik short-episode streaming app", org: "Twinkle PLC", stack: "Flutter, video_player, HLS, Riverpod" },
+    { when: "2025", project: "M-Pesa and Chapa payments in Odoo", org: "Omotic PLC", stack: "Odoo, Python, M-Pesa API, Chapa API" },
+    { when: "2022 — 2024", project: "AI credit-scoring fintech app", org: "TEFER", stack: "Flutter, Dart, Bloc, Auth0" },
+    { when: "2022 — 2024", project: "Websites and Figma prototypes", org: "CleverCoolingSolutions", stack: "Figma, HTML/CSS/JS, WordPress" },
   ],
 
   stackIndex: [
@@ -354,7 +261,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       group: "Cloud & DevOps",
-      items: "Microsoft Azure (AZ-104), AWS, Google Cloud (GCP), Terraform, CloudFormation, GitHub Actions, CI/CD Pipelines",
+      items: "Microsoft Azure, AWS, Google Cloud (GCP), Terraform, CloudFormation, GitHub Actions, CI/CD Pipelines",
     },
     {
       group: "Security & Compliance",
@@ -387,15 +294,10 @@ window.PORTFOLIO_DATA = {
       issuer: "Odoo S.A. · n°0000984910 · 17,888 XP (Living Legend)",
       url: "https://www.odoo.com/profile/user/9392843",
     },
-    { when: "2023", title: "Google Associate Android Developer", issuer: "Google" },
-    { when: "Microsoft", title: "Azure Administrator Associate (AZ-104)", issuer: "Microsoft" },
-    { when: "ALX Africa", title: "Pro-Dev Certification", issuer: "ALX Africa" },
-    { when: "Ongoing", title: "Flutter & Dart Advanced Development", issuer: "Udacity" },
   ],
 
   education: {
-    degree: "B.Sc. in Computer Science",
-    school: "Unity University",
-    period: "2022 — Present",
+    summary:
+      "Self-taught developer, learning through hands-on projects and the Odoo 18 Functional certification",
   },
 };

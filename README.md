@@ -10,7 +10,8 @@ Live site: [mire8.github.io](https://mire8.github.io/) · Résumé: [mire8.githu
 - `cv.html` — Standalone single-column résumé synced to `data.js` with light/dark theme support and print stylesheet (`Print / Save PDF`).
 - `data.js` — Centralized data source for profile details, experience, case studies, skills, and certifications.
 - `styles.css` & `script.js` — Navy & Gold (`#0d1020` / `#e0a93b`) and Light Cream (`#f8f4ea`) theming with Ethiopian woven `tibeb` accents.
-- `assets/` — MMELAK CREATIVES mark and portrait.
+- `assets/` — MMELAK CREATIVES mark, portrait (full size and 320px), favicons, and the 1200×630 social share card (`og-card.jpg`).
+- `404.html`, `robots.txt`, `sitemap.xml` — GitHub Pages not-found page and search engine files.
 
 ## Local Preview
 

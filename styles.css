@@ -907,7 +907,7 @@ ul.cards {
 
 @media (min-width: 640px) {
   .card {
-    grid-template-columns: 132px 1fr;
+    grid-template-columns: 132px minmax(0, 1fr);
     gap: 24px;
     padding: 20px 16px;
     margin: 0 -16px;
@@ -1084,16 +1084,15 @@ ul.cards {
 @media (min-width: 640px) {
   .flow-diagram {
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 6px 5px;
   }
   .flow-node {
     font-size: 0.67rem;
     padding: 4px 7px;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
   }
   .flow-arrow::before {
     content: "→";
@@ -1684,4 +1683,69 @@ footer a:hover {
   .marq {
     overflow-x: auto;
   }
+}
+
+/* Concept projects */
+.concepts-note {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  color: var(--mut);
+}
+
+.concept-shot {
+  display: block;
+  margin-top: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.concept-shot:hover,
+.concept-shot:focus-visible {
+  border-color: var(--acc);
+  transform: translateY(-2px);
+}
+
+.concept-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot-note {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: var(--mut);
+}
+
+.open-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 4px 10px 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  background: rgba(74, 222, 128, 0.1);
+  color: #86efac;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.open-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+}
+
+html.light .open-badge,
+[data-theme="light"] .open-badge {
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.35);
+  background: rgba(21, 128, 61, 0.08);
 }
