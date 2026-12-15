@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mihretab Melak — MMELAK CREATIVES
+   Mihretab Melak
    Navy & Gold + Light Cream theme with Ethiopian woven tibeb accents.
    ========================================================================== */
 
@@ -229,32 +229,8 @@ header.side {
   }
 }
 
-.brand-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  padding: 4px 12px 4px 5px;
-  border-radius: 999px;
-  background: var(--card);
-  border: 1px solid var(--line);
-}
 
-.brand-row img {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--line-acc);
-}
 
-.brand-row span {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  color: var(--acc);
-  font-weight: 600;
-}
 
 .id-head {
   display: flex;

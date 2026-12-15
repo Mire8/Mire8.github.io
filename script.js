@@ -481,7 +481,7 @@
     footer.innerHTML = "";
     footer.appendChild(
       document.createTextNode(
-        `Built by Mihretab Melak (MMELAK CREATIVES) · ${p.location} · `
+        `Built by Mihretab Melak · ${p.location} · `
       )
     );
     const clockSpan = el("span", "", "");
