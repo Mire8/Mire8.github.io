@@ -44,35 +44,13 @@
     }
   }
 
-  function appendHighlightedCode(codeEl, source) {
-    const tokenRe =
-      /(\/\/[^\n]*|#[^\n]*|'[^']*'|"[^"]*"|\b(?:class|extends|final|void|async|await|return|if|else|super|on|def|for|in)\b|\b(?:Bloc|CreditEvent|CreditState|CreditInitial|CreditEvaluating|CreditApproved|CreditReviewRequired|EvaluateEligibility|StreamProvider|List|WalletTx|String|Future|PaymentReceipt|CardInput|Money|ComplianceStandard|Uri|WebSocketChannel|SettlementEvent|AccountMove|models|Model)\b)/g;
-    let lastIndex = 0;
-    let match;
-    while ((match = tokenRe.exec(source)) !== null) {
-      if (match.index > lastIndex) {
-        codeEl.appendChild(document.createTextNode(source.slice(lastIndex, match.index)));
-      }
-      const tok = match[0];
-      let cls = "tok-type";
-      if (tok.startsWith("//") || tok.startsWith("#")) cls = "tok-cmt";
-      else if (tok.startsWith("'") || tok.startsWith('"')) cls = "tok-str";
-      else if (
-        /^(class|extends|final|void|async|await|return|if|else|super|on|def|for|in)$/.test(tok)
-      ) {
-        cls = "tok-kw";
-      }
-      codeEl.appendChild(el("span", cls, tok));
-      lastIndex = tokenRe.lastIndex;
-    }
-    if (lastIndex < source.length) {
-      codeEl.appendChild(document.createTextNode(source.slice(lastIndex)));
-    }
-  }
-
   function hydrateSidebar() {
     const p = data.profile;
     document.getElementById("profile-role").textContent = p.role;
+    if (p.openToWork) {
+      const badge = el("span", "open-badge", "Open to work");
+      document.getElementById("profile-role").after(badge);
+    }
     document.getElementById("profile-tagline").textContent = p.tagline;
 
     const line = document.getElementById("side-contact-line");
@@ -179,17 +157,17 @@
     copy.innerHTML = "";
     data.aboutParagraphs.forEach((text, i) => {
       const p = document.createElement("p");
-      if (i === 2) {
+      if (i === 1) {
         p.appendChild(document.createTextNode("I’m also "));
         const certA = el("a", "", "Odoo 18 certified");
         certA.href = "#certifications";
         p.appendChild(certA);
         p.appendChild(
           document.createTextNode(
-            " and a Google Associate Android Developer. Right now I’m adapting Odoo ERP to Ethiopian tax and commercial regulations—including database migrations and Ministry of Revenue e-tax API studies—while exploring AI-assisted workflows with Cursor and LM Studio."
+            ". As CTO at Twinkle PLC I adapted Odoo ERP to Ethiopian tax and commercial regulations, including database migrations and Ministry of Revenue e-tax API studies. I’m also exploring AI-assisted workflows with Cursor and LM Studio."
           )
         );
-      } else if (i === 3) {
+      } else if (i === 2) {
         p.appendChild(
           document.createTextNode(
             "Away from the screen I enjoy car mechanics and electrical troubleshooting, ancient history, and how mobile networks work. I’m looking for my next Flutter role, so if you’re hiring, "
@@ -235,6 +213,36 @@
     });
   }
 
+  function hydrateConcepts() {
+    const list = document.getElementById("concepts-list");
+    if (!list || !data.concepts) return;
+    list.innerHTML = "";
+    data.concepts.forEach((item) => {
+      const li = el("li", "card");
+      li.appendChild(el("div", "when", item.when));
+      const right = el("div");
+      right.appendChild(el("h3", "", item.title));
+      right.appendChild(el("p", "", item.summary));
+      const tags = el("ul", "tags");
+      item.tags.forEach((t) => tags.appendChild(el("li", "", t)));
+      right.appendChild(tags);
+      const link = el("a", "concept-shot");
+      link.href = item.image;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const img = el("img");
+      img.src = item.image;
+      img.alt = item.imageAlt;
+      img.loading = "lazy";
+      img.width = 1600;
+      img.height = 1000;
+      link.appendChild(img);
+      right.appendChild(link);
+      li.appendChild(right);
+      list.appendChild(li);
+    });
+  }
+
   function hydrateSelectedWork() {
     const list = document.getElementById("selected-work-list");
     list.innerHTML = "";
@@ -251,8 +259,30 @@
       item.tags.forEach((t) => tags.appendChild(el("li", "", t)));
       right.appendChild(tags);
 
+      if (item.image) {
+        const link = el("a", "concept-shot");
+        link.href = item.image;
+        link.target = "_blank";
+        link.rel = "noopener";
+        const img = el("img");
+        img.src = item.image;
+        img.alt = item.imageAlt || item.title;
+        img.loading = "lazy";
+        img.width = 1600;
+        img.height = 1000;
+        link.appendChild(img);
+        right.appendChild(link);
+        if (item.imageNote) right.appendChild(el("p", "shot-note", item.imageNote));
+      }
+
+      if (!item.flow) {
+        li.appendChild(right);
+        list.appendChild(li);
+        return;
+      }
+
       const drawerId = `drawer-${item.id}`;
-      const toggle = el("button", "drawer-toggle", "Architecture & Code");
+      const toggle = el("button", "drawer-toggle", "System flow");
       toggle.type = "button";
       toggle.setAttribute("aria-expanded", idx === 0 ? "true" : "false");
       toggle.setAttribute("aria-controls", drawerId);
@@ -260,16 +290,6 @@
 
       const drawer = el("div", `arch-drawer${idx === 0 ? " open" : ""}`);
       drawer.id = drawerId;
-
-      let view = "flow";
-      const tabs = el("div", "drawer-tabs");
-      const flowBtn = el("button", "drawer-tab active", "System Flow");
-      flowBtn.type = "button";
-      const codeBtn = el("button", "drawer-tab", "Code Snippet");
-      codeBtn.type = "button";
-      tabs.appendChild(flowBtn);
-      tabs.appendChild(codeBtn);
-      drawer.appendChild(tabs);
 
       const flowPanel = el("div", "flow-panel");
       const flowDiagram = el("div", "flow-diagram");
@@ -287,45 +307,7 @@
       note.style.fontSize = "0.86rem";
       flowPanel.appendChild(note);
 
-      const codePanel = el("div", "code-shell");
-      codePanel.style.display = "none";
-      const codeHeader = el("div", "code-header");
-      const pathSpan = el("span", "code-path", item.codeLabel);
-      pathSpan.title = item.codeLabel;
-      codeHeader.appendChild(pathSpan);
-
-      const copyCodeBtn = el("button", "copy-pill", "copy");
-      copyCodeBtn.type = "button";
-      copyCodeBtn.setAttribute("aria-label", `Copy ${item.title} code snippet`);
-      copyCodeBtn.addEventListener("click", () =>
-        copyWithFeedback(item.snippet, copyCodeBtn, "copy")
-      );
-      codeHeader.appendChild(copyCodeBtn);
-      codePanel.appendChild(codeHeader);
-
-      const pre = el("pre", "code-pre");
-      const codeEl = el("code");
-      appendHighlightedCode(codeEl, item.snippet);
-      pre.appendChild(codeEl);
-      codePanel.appendChild(pre);
-
-      const sync = () => {
-        flowBtn.classList.toggle("active", view === "flow");
-        codeBtn.classList.toggle("active", view === "code");
-        flowPanel.style.display = view === "flow" ? "block" : "none";
-        codePanel.style.display = view === "code" ? "block" : "none";
-      };
-      flowBtn.addEventListener("click", () => {
-        view = "flow";
-        sync();
-      });
-      codeBtn.addEventListener("click", () => {
-        view = "code";
-        sync();
-      });
-
       drawer.appendChild(flowPanel);
-      drawer.appendChild(codePanel);
 
       toggle.addEventListener("click", () => {
         const isOpen = drawer.classList.toggle("open");
@@ -361,7 +343,7 @@
       `${data.odooCertificate.xp} · ${data.odooCertificate.rank} · Completed: ${data.odooCertificate.completedModules}`;
 
     document.getElementById("edu-line").textContent =
-      `Education: ${data.education.degree}, ${data.education.school} (${data.education.period}).`;
+      `Education: ${data.education.summary}.`;
 
     const stackEl = document.getElementById("stack-table");
     stackEl.innerHTML = "";
@@ -499,16 +481,8 @@
     footer.innerHTML = "";
     footer.appendChild(
       document.createTextNode(
-        "Built by Mihretab Melak (MMELAK CREATIVES). Layout inspired by "
+        `Built by Mihretab Melak (MMELAK CREATIVES) · ${p.location} · `
       )
-    );
-    const refA = el("a", "", "Brittany Chiang’s portfolio");
-    refA.href = "https://brittanychiang.com";
-    refA.target = "_blank";
-    refA.rel = "noopener noreferrer";
-    footer.appendChild(refA);
-    footer.appendChild(
-      document.createTextNode(` · ${p.location} · `)
     );
     const clockSpan = el("span", "", "");
     clockSpan.id = "eat-clock";
@@ -712,6 +686,7 @@
       { label: "Jump to About", hint: "#about", action: () => (location.hash = "#about") },
       { label: "Jump to Experience", hint: "#experience", action: () => (location.hash = "#experience") },
       { label: "Jump to Selected Work", hint: "#work", action: () => (location.hash = "#work") },
+      { label: "Jump to Concept Projects", hint: "#concepts", action: () => (location.hash = "#concepts") },
       { label: "Open All Work Archive", hint: "#archive", action: () => (location.hash = "#archive") },
       { label: "Open Printable CV", hint: "cv.html", action: () => (location.href = "cv.html") },
       { label: "View Odoo 18 Functional Certificate", hint: "n°0000984910", action: openCertModal },
@@ -845,6 +820,7 @@
   hydrateAbout();
   hydrateExperience();
   hydrateSelectedWork();
+  hydrateConcepts();
   hydrateCertsAndStack();
   hydrateContactAndArchive();
   setupInteractions();
