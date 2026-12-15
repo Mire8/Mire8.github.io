@@ -205,7 +205,7 @@ window.PORTFOLIO_DATA = {
   concepts: [
     {
       id: "gebeya",
-      when: "Concept · 2026",
+      when: "Concept",
       title: "Gebeya: e-commerce app",
       summary:
         "An online shop designed for Addis Ababa shoppers: product discovery by category, a product page with size and color selection, and a checkout that supports mobile money, card, and cash on delivery, with prices in ETB.",
@@ -215,7 +215,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "fetan",
-      when: "Concept · 2026",
+      when: "Concept",
       title: "Fetan: food delivery app",
       summary:
         "A food delivery app for Addis Ababa: browse nearby restaurants by cuisine, build a basket from the menu, and follow the rider live on a map with order status from confirmed to delivered.",
@@ -225,7 +225,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "tikete",
-      when: "Concept · 2026",
+      when: "Concept",
       title: "Tikete: event ticketing app",
       summary:
         "An events app for Addis Ababa: discover concerts and comedy nights, pick seats on an interactive venue map with VIP and taken seats marked, and keep a QR ticket that works offline and can be transferred.",
