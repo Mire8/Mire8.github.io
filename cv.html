@@ -4,6 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CV — Mihretab Melak | Senior Flutter Developer &amp; Full-Stack Engineer</title>
+    <meta name="description" content="Résumé of Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer in Addis Ababa: fintech mobile apps, AWS/Azure cloud, and Odoo 18 ERP." />
+    <meta name="theme-color" content="#0d1020" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="canonical" href="https://mire8.github.io/cv.html" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Mihretab Melak" />
+    <meta property="og:url" content="https://mire8.github.io/cv.html" />
+    <meta property="og:title" content="CV — Mihretab Melak" />
+    <meta property="og:description" content="Résumé of Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer in Addis Ababa: fintech mobile apps, AWS/Azure cloud, and Odoo 18 ERP." />
+    <meta property="og:image" content="https://mire8.github.io/assets/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CV — Mihretab Melak" />
+    <meta name="twitter:description" content="Résumé of Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer in Addis Ababa: fintech mobile apps, AWS/Azure cloud, and Odoo 18 ERP." />
+    <meta name="twitter:image" content="https://mire8.github.io/assets/og-card.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -412,7 +430,7 @@
         document.getElementById("cv-name").textContent = p.name;
         document.getElementById("cv-role").textContent = p.role;
         document.getElementById("cv-summary").textContent =
-          "Senior Flutter Developer and Full-Stack Engineer with 4+ years of experience building cross-platform iOS and Android fintech applications serving 5M+ users, processing $2M+ in volume, and automating App Store and Google Play CI/CD pipelines. Currently adapting Odoo 18 ERP to Ethiopian tax and commercial regulations alongside database migrations and e-tax API integrations. Certified Odoo 18 Functional (n°0000984910), Google Associate Android Developer, and Microsoft Azure Administrator (AZ-104).";
+          "Senior Flutter Developer and Full-Stack Engineer building cross-platform iOS and Android apps, responsive websites, and Figma-to-code design systems, with App Store and Google Play CI/CD automation. Most recently CTO at Twinkle PLC, adapting Odoo 18 ERP to Ethiopian tax and commercial regulations alongside database migrations and e-tax API integrations. Open to new roles. Odoo 18 Functional certified (n°0000984910).";
 
         const meta = document.getElementById("cv-meta");
         [
@@ -508,7 +526,7 @@
           creds.appendChild(li);
         });
         const edu = document.createElement("li");
-        edu.textContent = `${d.education.degree} — ${d.education.school} (${d.education.period})`;
+        edu.textContent = `Education: ${d.education.summary}`;
         creds.appendChild(edu);
       })();
     </script>
