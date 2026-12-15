@@ -1,5 +1,5 @@
 /**
- * Portfolio & CV Data — Mihretab Melak (MMELAK CREATIVES)
+ * Portfolio & CV Data — Mihretab Melak
  * Single source of truth for index.html and cv.html.
  */
 
@@ -7,7 +7,6 @@ window.PORTFOLIO_DATA = {
   profile: {
     name: "Mihretab Melak",
     legalName: "Mihretab Yihenew Melak",
-    brandName: "MMELAK CREATIVES",
     role: "Senior Flutter Developer & Full-Stack Engineer",
     tagline:
       "I build fast, secure mobile apps for fintech, and the cloud that keeps them running.",
@@ -24,7 +23,6 @@ window.PORTFOLIO_DATA = {
     websiteUrl: "https://mire8.github.io/",
     qrSvgPath: "assets/portfolio-qr.svg",
     qrPngPath: "assets/portfolio-qr.png",
-    logoPath: "assets/mmelak-logo.jpg",
     portraitPath: "assets/mihretab-portrait.jpg",
     openToWork: true,
   },
@@ -162,7 +160,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "design-exp",
-      when: "2022 — 2024",
+      when: "2020 — 2022",
       role: "Web & Graphic Designer",
       company: "CleverCoolingSolutions",
       location: "United Kingdom · Remote",
@@ -243,7 +241,7 @@ window.PORTFOLIO_DATA = {
     { when: "2025", project: "Tarik short-episode streaming app", org: "Twinkle PLC", stack: "Flutter, video_player, HLS, Riverpod" },
     { when: "2025", project: "M-Pesa and Chapa payments in Odoo", org: "Omotic PLC", stack: "Odoo, Python, M-Pesa API, Chapa API" },
     { when: "2022 — 2024", project: "AI credit-scoring fintech app", org: "TEFER", stack: "Flutter, Dart, Bloc, Auth0" },
-    { when: "2022 — 2024", project: "Websites and Figma prototypes", org: "CleverCoolingSolutions", stack: "Figma, HTML/CSS/JS, WordPress" },
+    { when: "2020 — 2022", project: "Websites and Figma prototypes", org: "CleverCoolingSolutions", stack: "Figma, HTML/CSS/JS, WordPress" },
   ],
 
   stackIndex: [
