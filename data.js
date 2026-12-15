@@ -197,7 +197,6 @@ window.PORTFOLIO_DATA = {
       tags: ["Flutter", "video_player", "HLS streaming", "Offline downloads", "Riverpod"],
       image: "assets/work-tarik.jpg",
       imageAlt: "Three phone screens of the Tarik app: home feed, series episodes, and video player",
-      imageNote: "Screens recreated for this portfolio. Photos from Unsplash.",
     },
   ],
 
