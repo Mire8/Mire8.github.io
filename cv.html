@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CV — Mihretab Melak | Senior Flutter Developer &amp; Full-Stack Engineer</title>
-    <meta name="description" content="Résumé of Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer in Addis Ababa: fintech mobile apps, AWS/Azure cloud, and Odoo 18 ERP." />
+    <meta name="description" content="Résumé of Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer in Addis Ababa: fintech mobile apps, AWS/Azure cloud, and Odoo 18 &amp; 19 ERP." />
     <meta name="theme-color" content="#0d1020" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -13,14 +13,14 @@
     <meta property="og:site_name" content="Mihretab Melak" />
     <meta property="og:url" content="https://mire8.github.io/cv.html" />
     <meta property="og:title" content="CV — Mihretab Melak" />
-    <meta property="og:description" content="Résumé of Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer in Addis Ababa: fintech mobile apps, AWS/Azure cloud, and Odoo 18 ERP." />
+    <meta property="og:description" content="Résumé of Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer in Addis Ababa: fintech mobile apps, AWS/Azure cloud, and Odoo 18 &amp; 19 ERP." />
     <meta property="og:image" content="https://mire8.github.io/assets/og-card.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CV — Mihretab Melak" />
-    <meta name="twitter:description" content="Résumé of Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer in Addis Ababa: fintech mobile apps, AWS/Azure cloud, and Odoo 18 ERP." />
+    <meta name="twitter:description" content="Résumé of Mihretab Melak, Senior Flutter Developer &amp; Full-Stack Engineer in Addis Ababa: fintech mobile apps, AWS/Azure cloud, and Odoo 18 &amp; 19 ERP." />
     <meta name="twitter:image" content="https://mire8.github.io/assets/og-card.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -362,8 +362,8 @@
     <div class="toolbar">
       <a href="index.html">← Back to Portfolio</a>
       <div class="toolbar-right">
-        <button id="cv-theme-btn" type="button">Light / Dark</button>
-        <button class="primary" type="button" onclick="window.print()">Print / Save PDF</button>
+        <button id="cv-theme-btn" type="button" aria-pressed="false">Light / Dark</button>
+        <button class="primary" id="cv-print-btn" type="button">Print / Save PDF</button>
       </div>
     </div>
 
@@ -412,9 +412,12 @@
         const p = d.profile;
         const root = document.documentElement;
 
+        const themeBtn = document.getElementById("cv-theme-btn");
         const applyTheme = (mode) => {
-          if (mode === "light") root.setAttribute("data-theme", "light");
+          const isLight = mode === "light";
+          if (isLight) root.setAttribute("data-theme", "light");
           else root.removeAttribute("data-theme");
+          themeBtn.setAttribute("aria-pressed", String(isLight));
           try {
             localStorage.setItem("mmelak_theme_mode", mode);
           } catch {}
@@ -423,14 +426,16 @@
           const saved = localStorage.getItem("mmelak_theme_mode");
           if (saved === "light" || saved === "dark") applyTheme(saved);
         } catch {}
-        document.getElementById("cv-theme-btn").addEventListener("click", () => {
+        themeBtn.addEventListener("click", () => {
           applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
         });
+        document.getElementById("cv-print-btn").addEventListener("click", () => window.print());
 
         document.getElementById("cv-name").textContent = p.name;
         document.getElementById("cv-role").textContent = p.role;
         document.getElementById("cv-summary").textContent =
-          "Senior Flutter Developer and Full-Stack Engineer building cross-platform iOS and Android apps, responsive websites, and Figma-to-code design systems, with App Store and Google Play CI/CD automation. Most recently CTO at Twinkle PLC, adapting Odoo 18 ERP to Ethiopian tax and commercial regulations alongside database migrations and e-tax API integrations. Open to new roles. Odoo 18 Functional certified (n°0000984910).";
+          d.cvSummary ||
+          "Senior Flutter Developer and Full-Stack Engineer building cross-platform iOS and Android apps, responsive websites, and Figma-to-code design systems, with App Store and Google Play CI/CD automation. Odoo 19 (n°0001287739) and Odoo 18 (n°0000984910) Functional certified.";
 
         const meta = document.getElementById("cv-meta");
         [

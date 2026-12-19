@@ -112,6 +112,18 @@ button {
   left: 8px;
 }
 
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -1140,20 +1152,32 @@ ul.cards {
 }
 
 /* ==========================================================================
-   3D FLIP CARD (ODOO 18) + CERTIFICATIONS + MODAL
+   3D FLIP CARDS (ODOO 18 & 19) + CERTIFICATIONS + MODAL
    ========================================================================== */
+.cert-flips {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 12px;
+}
+
+@media (min-width: 640px) {
+  .cert-flips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .flip-wrap {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 0 0 26px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .flip {
   display: block;
   width: 100%;
-  max-width: 390px;
-  height: 156px;
+  height: 184px;
   padding: 0;
   border: 0;
   background: none;
@@ -1200,15 +1224,36 @@ ul.cards {
   color: #eceff8;
 }
 
+.ff.ff-latest {
+  background: linear-gradient(135deg, #1b1530, #4e3148 75%, #2b1d36);
+  border-color: #e0a93b;
+}
+
+.cert-badge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 169, 59, 0.45);
+  background: rgba(224, 169, 59, 0.14);
+  color: #f0be59;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .ff b {
-  font-size: 1.08rem;
+  font-size: 1.04rem;
+  line-height: 1.25;
   color: #e0a93b;
 }
 
 .ff small,
 .fb small {
-  font-size: 0.76rem;
-  opacity: 0.8;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  opacity: 0.85;
 }
 
 .fb {
@@ -1218,14 +1263,23 @@ ul.cards {
 }
 
 .fb b {
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   color: var(--acc);
+}
+
+.cert-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
 }
 
 .cert-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
+  margin: 0 0 24px;
   font-family: var(--mono);
   font-size: 0.78rem;
 }
@@ -1458,21 +1512,66 @@ footer a:hover {
   }
 }
 
-/* Modals (Odoo Cert & Command Palette) */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(6, 8, 18, 0.78);
-  backdrop-filter: blur(6px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+/* Modals (Native <dialog> for Odoo Cert & Command Palette) */
+dialog.modal-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  width: calc(100% - 32px);
+  max-height: calc(100vh - 32px);
+  overflow: visible;
 }
 
-.modal-backdrop.open {
+dialog.cert-dialog {
+  max-width: 620px;
+}
+
+dialog.cmd-modal {
+  max-width: 520px;
+}
+
+dialog.modal-dialog::backdrop {
+  background: rgba(6, 8, 18, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cert-modal-xp {
+  margin-top: 8px;
+  color: #714b67;
+}
+
+.cert-seal-date-label {
+  margin-top: 4px;
+}
+
+.cmd-bar {
   display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmd-bar .cmd-input {
+  border-bottom: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.cmd-esc-btn {
+  margin-right: 12px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--mut);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+}
+
+.cmd-esc-btn:hover {
+  color: var(--acc);
+  border-color: var(--acc);
 }
 
 .cert-modal {
@@ -1724,4 +1823,128 @@ html.light .open-badge,
   color: #15803d;
   border-color: rgba(21, 128, 61, 0.35);
   background: rgba(21, 128, 61, 0.08);
+}
+
+/* ==========================================================================
+   ACCESSIBILITY UTILITIES, DUAL ODOO 18 & 19 FLIP CARDS & NATIVE <dialog>
+   ========================================================================== */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.cert-flips {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 0 0 12px;
+}
+
+@media (min-width: 720px) {
+  .cert-flips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cert-flips .flip-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.cert-flips .flip {
+  max-width: none;
+  width: 100%;
+}
+
+.cert-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.cert-badge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(224, 169, 59, 0.16);
+  border: 1px solid rgba(224, 169, 59, 0.42);
+  color: #f0be59;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ff-latest {
+  background: linear-gradient(135deg, #1b1328, #0d1020 55%, #1d2447);
+  border-color: #e0a93b;
+}
+
+dialog.modal-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  width: min(100% - 32px, 620px);
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  overflow: visible;
+}
+
+dialog.cmd-modal {
+  width: min(100% - 32px, 520px);
+}
+
+dialog.modal-dialog::backdrop {
+  background: rgba(6, 8, 18, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cert-modal-xp {
+  margin-top: 8px;
+  color: #714b67;
+}
+
+.cert-seal-date-label {
+  margin-top: 4px;
+}
+
+.cmd-bar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmd-bar .cmd-input {
+  border-bottom: 0;
+  flex: 1;
+}
+
+.cmd-esc-btn {
+  margin-right: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--mut);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+
+.cmd-esc-btn:hover {
+  color: var(--acc);
+  border-color: var(--acc);
 }

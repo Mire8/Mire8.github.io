@@ -12,8 +12,18 @@
     return node;
   };
 
+  const liveStatus = document.getElementById("live-status");
+  const announce = (msg) => {
+    if (!liveStatus) return;
+    liveStatus.textContent = "";
+    requestAnimationFrame(() => {
+      liveStatus.textContent = msg;
+    });
+  };
+
   function copyWithFeedback(value, buttonEl, idleLabel) {
     const done = () => {
+      announce(`Copied ${value}`);
       if (!buttonEl) return;
       buttonEl.textContent = "copied";
       buttonEl.classList.add("copied");
@@ -159,7 +169,7 @@
       const p = document.createElement("p");
       if (i === 1) {
         p.appendChild(document.createTextNode("I’m also "));
-        const certA = el("a", "", "Odoo 18 certified");
+        const certA = el("a", "", "Odoo 18 & 19 Functional certified");
         certA.href = "#certifications";
         p.appendChild(certA);
         p.appendChild(
@@ -320,7 +330,63 @@
     });
   }
 
+  const getOdooCerts = () =>
+    Array.isArray(data.odooCertificates) && data.odooCertificates.length
+      ? data.odooCertificates
+      : [data.odooCertificate];
+
   function hydrateCertsAndStack() {
+    const flipsWrap = document.getElementById("odoo-flips");
+    const certs = getOdooCerts();
+    if (flipsWrap) {
+      flipsWrap.innerHTML = "";
+      certs.forEach((c, idx) => {
+        const cardWrap = el("div", "flip-wrap");
+
+        const btn = el("button", "flip");
+        btn.type = "button";
+        btn.id = c.id ? `flip-${c.id}` : `odoo-flip-${idx}`;
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute(
+          "aria-label",
+          `${c.title}. Press to flip the card and see the certificate details.`
+        );
+
+        const fi = el("span", "fi");
+        const ff = el("span", `ff${idx === 0 ? " ff-latest" : ""}`);
+        if (c.badge) ff.appendChild(el("span", "cert-badge", c.badge));
+        ff.appendChild(el("b", "", c.title));
+        ff.appendChild(
+          el("small", "", c.frontMeta || `${c.issuer} · Issued ${c.date} · tap to flip`)
+        );
+
+        const fb = el("span", "fb");
+        fb.appendChild(el("b", "", `Certificate ${c.certNumber}`));
+        fb.appendChild(
+          el("span", "", `Issued ${c.date}${c.xp ? ` · ${c.xp}` : ""}`)
+        );
+        if (c.backDetail) fb.appendChild(el("small", "", c.backDetail));
+
+        fi.appendChild(ff);
+        fi.appendChild(fb);
+        btn.appendChild(fi);
+        btn.addEventListener("click", () => {
+          btn.setAttribute("aria-pressed", String(btn.classList.toggle("on")));
+        });
+        cardWrap.appendChild(btn);
+
+        const actionRow = el("div", "cert-card-actions");
+        const viewBtn = el("button", "lnk", "View certificate");
+        viewBtn.type = "button";
+        viewBtn.dataset.certId = c.id || String(idx);
+        viewBtn.setAttribute("aria-label", `View ${c.title} certificate`);
+        actionRow.appendChild(viewBtn);
+        cardWrap.appendChild(actionRow);
+
+        flipsWrap.appendChild(cardWrap);
+      });
+    }
+
     const list = document.getElementById("certs-list");
     list.innerHTML = "";
     data.certifications
@@ -339,8 +405,11 @@
         list.appendChild(li);
       });
 
+    const odoo18 = certs.find((c) => c.xp) || data.odooCertificate;
     document.getElementById("odoo-xp-note").textContent =
-      `${data.odooCertificate.xp} · ${data.odooCertificate.rank} · Completed: ${data.odooCertificate.completedModules}`;
+      odoo18.xp
+        ? `${odoo18.xp} · ${odoo18.rank} · Completed: ${odoo18.completedModules}`
+        : "";
 
     document.getElementById("edu-line").textContent =
       `Education: ${data.education.summary}.`;
@@ -563,14 +632,18 @@
     const bioStatus = document.getElementById("bio-status");
     bioBtn.addEventListener("click", () => {
       const verified = bioBtn.classList.toggle("verified");
-      bioStatus.textContent = verified
+      const msg = verified
         ? "Biometric verified · Auth token ready"
         : "Tap biometric sensor to test";
+      bioStatus.textContent = msg;
+      announce(msg);
     });
     document.querySelectorAll(".pay button").forEach((btn) => {
       btn.addEventListener("click", () => {
-        bioStatus.textContent = `${btn.dataset.action} queued · awaiting biometric`;
+        const msg = `${btn.dataset.action} queued · awaiting biometric`;
+        bioStatus.textContent = msg;
         bioBtn.classList.remove("verified");
+        announce(msg);
       });
     });
 
@@ -607,12 +680,6 @@
       document.querySelectorAll("[data-to]").forEach((n) => io.observe(n));
     }
 
-    // 3D Odoo flip card
-    const flip = document.getElementById("odoo-flip");
-    flip.addEventListener("click", () => {
-      flip.setAttribute("aria-pressed", String(flip.classList.toggle("on")));
-    });
-
     // Archive hash route (#archive) & #resume shortcut
     const archiveView = document.getElementById("archive");
     const mainEl = document.getElementById("content");
@@ -640,8 +707,10 @@
     // Theme toggle (Dark Navy <-> Light Cream)
     const themeBtn = document.getElementById("theme-toggle");
     const applyTheme = (mode) => {
-      if (mode === "light") root.setAttribute("data-theme", "light");
+      const isLight = mode === "light";
+      if (isLight) root.setAttribute("data-theme", "light");
       else root.removeAttribute("data-theme");
+      themeBtn.setAttribute("aria-pressed", String(isLight));
       try {
         localStorage.setItem("mmelak_theme_mode", mode);
       } catch {}
@@ -654,33 +723,71 @@
       applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
     });
 
-    // Odoo 18 Certificate Modal
-    const certBackdrop = document.getElementById("cert-modal-backdrop");
-    const openCertModal = () => {
-      const c = data.odooCertificate;
+    // Odoo Certificate Modal (native <dialog>)
+    const certs = getOdooCerts();
+    const certModal = document.getElementById("cert-modal");
+    const openCertModal = (cert) => {
+      const c = cert || certs[0];
       document.getElementById("cert-modal-kicker").textContent = c.subtitle;
       document.getElementById("cert-modal-title").textContent = c.title;
       document.getElementById("cert-modal-recipient").textContent = c.recipient;
-      document.getElementById("cert-modal-xp").textContent = `${c.xp} (${c.rank}) · ${c.completedModules}`;
+      const xpEl = document.getElementById("cert-modal-xp");
+      if (c.xp) {
+        xpEl.textContent = `${c.xp} (${c.rank}) · ${c.completedModules}`;
+        xpEl.hidden = false;
+      } else {
+        xpEl.textContent = "";
+        xpEl.hidden = true;
+      }
       document.getElementById("cert-modal-num").textContent = c.certNumber;
       document.getElementById("cert-modal-date").textContent = c.date;
       document.getElementById("cert-modal-verify").href = c.profileUrl;
-      certBackdrop.classList.add("open");
-      document.getElementById("cert-modal-close").focus();
+      if (typeof certModal.showModal === "function") {
+        if (!certModal.open) certModal.showModal();
+      } else {
+        certModal.setAttribute("open", "");
+      }
     };
-    const closeCertModal = () => certBackdrop.classList.remove("open");
+    const closeCertModal = () => {
+      if (typeof certModal.close === "function") certModal.close();
+      else certModal.removeAttribute("open");
+    };
 
-    document.getElementById("open-cert-modal-btn").addEventListener("click", openCertModal);
-    document.getElementById("cert-modal-close").addEventListener("click", closeCertModal);
-    certBackdrop.addEventListener("click", (e) => {
-      if (e.target === certBackdrop) closeCertModal();
+    document.querySelectorAll("[data-cert-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const match =
+          certs.find((c, i) => (c.id || String(i)) === btn.dataset.certId) || certs[0];
+        openCertModal(match);
+      });
+    });
+    certModal.addEventListener("click", (e) => {
+      if (e.target === certModal) closeCertModal();
     });
 
-    // Command Palette (⌘K)
-    const cmdBackdrop = document.getElementById("cmd-backdrop");
+    // Command Palette (⌘K) — native <dialog>
+    const cmdModal = document.getElementById("cmd-modal");
     const cmdInput = document.getElementById("cmd-input");
     const cmdList = document.getElementById("cmd-list");
     let selIdx = 0;
+
+    const certCommands = certs.flatMap((c, idx) => [
+      {
+        label: `View ${c.title}`,
+        hint: c.certNumber,
+        action: () => openCertModal(c),
+      },
+      {
+        label: `Flip ${c.shortTitle || c.title} Card`,
+        hint: "3D Card",
+        action: () => {
+          location.hash = "#certifications";
+          const targetFlip = document.getElementById(
+            c.id ? `flip-${c.id}` : `odoo-flip-${idx}`
+          );
+          if (targetFlip) targetFlip.click();
+        },
+      },
+    ]);
 
     const commands = [
       { label: "Jump to About", hint: "#about", action: () => (location.hash = "#about") },
@@ -689,15 +796,7 @@
       { label: "Jump to Concept Projects", hint: "#concepts", action: () => (location.hash = "#concepts") },
       { label: "Open All Work Archive", hint: "#archive", action: () => (location.hash = "#archive") },
       { label: "Open Printable CV", hint: "cv.html", action: () => (location.href = "cv.html") },
-      { label: "View Odoo 18 Functional Certificate", hint: "n°0000984910", action: openCertModal },
-      {
-        label: "Flip Odoo 18 Card",
-        hint: "3D Card",
-        action: () => {
-          location.hash = "#certifications";
-          flip.click();
-        },
-      },
+      ...certCommands,
       {
         label: `Copy Email (${data.profile.email})`,
         hint: "Clipboard",
@@ -773,14 +872,21 @@
       cmdInput.value = "";
       selIdx = 0;
       renderCommands();
-      cmdBackdrop.classList.add("open");
+      if (typeof cmdModal.showModal === "function") {
+        if (!cmdModal.open) cmdModal.showModal();
+      } else {
+        cmdModal.setAttribute("open", "");
+      }
       cmdInput.focus();
     };
-    const closeCmd = () => cmdBackdrop.classList.remove("open");
+    const closeCmd = () => {
+      if (typeof cmdModal.close === "function") cmdModal.close();
+      else cmdModal.removeAttribute("open");
+    };
 
     document.getElementById("cmd-open-btn").addEventListener("click", openCmd);
-    cmdBackdrop.addEventListener("click", (e) => {
-      if (e.target === cmdBackdrop) closeCmd();
+    cmdModal.addEventListener("click", (e) => {
+      if (e.target === cmdModal) closeCmd();
     });
     cmdInput.addEventListener("input", () => {
       selIdx = 0;
@@ -807,10 +913,7 @@
     document.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        cmdBackdrop.classList.contains("open") ? closeCmd() : openCmd();
-      } else if (e.key === "Escape") {
-        closeCmd();
-        closeCertModal();
+        cmdModal.open ? closeCmd() : openCmd();
       }
     });
   }

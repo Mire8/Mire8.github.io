@@ -29,11 +29,20 @@ window.PORTFOLIO_DATA = {
 
   aboutParagraphs: [
     "Hi, I’m Mihretab. I’m a Senior Flutter Developer and Full-Stack Engineer in Addis Ababa who builds mobile apps, websites, and business systems. I care about the details that make software feel trustworthy: solid authentication, clean architecture, and an interface that never gets in the way.",
-    "I’m also Odoo 18 Functional certified. As CTO at Twinkle PLC I adapted Odoo ERP to Ethiopian tax and commercial regulations, including database migrations and Ministry of Revenue e-tax API studies. I’m also exploring AI-assisted workflows with Cursor and LM Studio.",
+    "I’m also Odoo 18 & 19 Functional certified. As CTO at Twinkle PLC I adapted Odoo ERP to Ethiopian tax and commercial regulations, including database migrations and Ministry of Revenue e-tax API studies. I’m also exploring AI-assisted workflows with Cursor and LM Studio.",
     "Away from the screen I enjoy car mechanics and electrical troubleshooting, ancient history, and how mobile networks work. I’m looking for my next Flutter role, so if you’re hiring, let’s talk.",
   ],
 
+  cvSummary:
+    "Senior Flutter Developer and Full-Stack Engineer building cross-platform iOS and Android apps, responsive websites, and Figma-to-code design systems, with App Store and Google Play CI/CD automation. Most recently CTO at Twinkle PLC, adapting Odoo 18 ERP to Ethiopian tax and commercial regulations alongside database migrations and e-tax API integrations. Open to new roles. Odoo 19 Functional certified (n°0001287739) and Odoo 18 Functional certified (n°0000984910).",
+
   heroStats: [
+    {
+      to: 2,
+      prefix: "",
+      suffix: "",
+      label: "Odoo Functional certifications (v18 & v19)",
+    },
     {
       to: 17888,
       prefix: "",
@@ -68,6 +77,7 @@ window.PORTFOLIO_DATA = {
     "GDPR",
     "Figma",
     "Widgetbook",
+    "Odoo 19",
     "Odoo 18",
     "Python",
     "React.js",
@@ -266,25 +276,69 @@ window.PORTFOLIO_DATA = {
     },
     {
       group: "ERP, Design & Tooling",
-      items: "Odoo 18 (Certified n°0000984910), ERP localization, Database migration, Figma, Widgetbook, Git, GitHub, Cursor, LM Studio",
+      items: "Odoo 19 (n°0001287739) & Odoo 18 (n°0000984910) Functional Certified, ERP localization, Database migration, Figma, Widgetbook, Git, GitHub, Cursor, LM Studio",
     },
   ],
 
+  odooCertificates: [
+    {
+      id: "odoo-19",
+      shortTitle: "Odoo 19 Functional",
+      title: "Odoo 19 Functional Certification",
+      subtitle: "Certificate of Achievement",
+      badge: "Latest · Dec 2026",
+      frontMeta: "Odoo S.A. · Issued 12/19/2026 · tap to flip",
+      backDetail: "Functional Certification · Verified on Odoo S.A.",
+      recipient: "Mihretab Melak",
+      issuer: "Odoo S.A.",
+      certNumber: "n°0001287739",
+      date: "12/19/2026",
+      xp: "",
+      rank: "",
+      completedModules: "",
+      profileUrl: "https://www.odoo.com/profile/user/9392843",
+    },
+    {
+      id: "odoo-18",
+      shortTitle: "Odoo 18 Functional",
+      title: "Odoo 18 Functional Certification",
+      subtitle: "Certificate of Achievement",
+      badge: "Dec 2025",
+      frontMeta: "Odoo S.A. · 17,888 XP (Living Legend) · tap to flip",
+      backDetail: "Inventory, PLM, Barcode, Documents, Sign, Rental (100%)",
+      recipient: "Mihretab Yihenew Melak",
+      issuer: "Odoo S.A.",
+      certNumber: "n°0000984910",
+      date: "12/26/2025",
+      xp: "17,888 XP",
+      rank: "Living Legend",
+      completedModules:
+        "Inventory · PLM · Barcode · Documents · Sign · Appointments · Knowledge · Rental (100%)",
+      profileUrl: "https://www.odoo.com/profile/user/9392843",
+    },
+  ],
+
+  // Primary certificate alias (latest)
   odooCertificate: {
-    title: "Odoo 18 Functional Certification",
+    title: "Odoo 19 Functional Certification",
     subtitle: "Certificate of Achievement",
-    recipient: "Mihretab Yihenew Melak",
+    recipient: "Mihretab Melak",
     issuer: "Odoo S.A.",
-    certNumber: "n°0000984910",
-    date: "12/26/2025",
-    xp: "17,888 XP",
-    rank: "Living Legend",
-    completedModules:
-      "Inventory · PLM · Barcode · Documents · Sign · Appointments · Knowledge · Rental (100%)",
+    certNumber: "n°0001287739",
+    date: "12/19/2026",
+    xp: "",
+    rank: "",
+    completedModules: "",
     profileUrl: "https://www.odoo.com/profile/user/9392843",
   },
 
   certifications: [
+    {
+      when: "12/19/2026",
+      title: "Odoo 19 Functional Certification",
+      issuer: "Odoo S.A. · n°0001287739",
+      url: "https://www.odoo.com/profile/user/9392843",
+    },
     {
       when: "12/26/2025",
       title: "Odoo 18 Functional Certification",
@@ -295,6 +349,6 @@ window.PORTFOLIO_DATA = {
 
   education: {
     summary:
-      "Self-taught developer, learning through hands-on projects and the Odoo 18 Functional certification",
+      "Self-taught developer, learning through hands-on projects and the Odoo 18 & 19 Functional certifications",
   },
 };
