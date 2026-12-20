@@ -7,7 +7,7 @@ window.PORTFOLIO_DATA = {
   profile: {
     name: "Mihretab Melak",
     legalName: "Mihretab Yihenew Melak",
-    role: "Senior Flutter Developer & Full-Stack Engineer",
+    role: "Developer · Addis Ababa · Fintech, ERP & Certified Odoo v18/19",
     tagline:
       "I build fast, secure mobile apps for fintech, and the cloud that keeps them running.",
     location: "Addis Ababa, Ethiopia",
@@ -15,7 +15,7 @@ window.PORTFOLIO_DATA = {
     email: "mihretab8melak@gmail.com",
     phone: "+251903259899",
     whatsapp: "https://wa.me/251903259899",
-    telegram: "https://t.me/+251903259899",
+    telegram: "https://t.me/mihretabdev",
     linkedin: "https://www.linkedin.com/in/mihretab-melak",
     x: "", // Add your X handle URL once claimed, e.g. "https://x.com/miredart"
     odooProfile: "https://www.odoo.com/profile/user/9392843",
@@ -28,13 +28,13 @@ window.PORTFOLIO_DATA = {
   },
 
   aboutParagraphs: [
-    "Hi, I’m Mihretab. I’m a Senior Flutter Developer and Full-Stack Engineer in Addis Ababa who builds mobile apps, websites, and business systems. I care about the details that make software feel trustworthy: solid authentication, clean architecture, and an interface that never gets in the way.",
+    "Hi, I’m Mihretab. I’m a Developer in Addis Ababa who builds mobile apps, websites, and business systems. I care about the details that make software feel trustworthy: solid authentication, clean architecture, and an interface that never gets in the way.",
     "I’m also Odoo 18 & 19 Functional certified. As CTO at Twinkle PLC I adapted Odoo ERP to Ethiopian tax and commercial regulations, including database migrations and Ministry of Revenue e-tax API studies. I’m also exploring AI-assisted workflows with Cursor and LM Studio.",
     "Away from the screen I enjoy car mechanics and electrical troubleshooting, ancient history, and how mobile networks work. I’m looking for my next Flutter role, so if you’re hiring, let’s talk.",
   ],
 
   cvSummary:
-    "Senior Flutter Developer and Full-Stack Engineer building cross-platform iOS and Android apps, responsive websites, and Figma-to-code design systems, with App Store and Google Play CI/CD automation. Most recently CTO at Twinkle PLC, adapting Odoo 18 ERP to Ethiopian tax and commercial regulations alongside database migrations and e-tax API integrations. Open to new roles. Odoo 19 Functional certified (n°0001287739) and Odoo 18 Functional certified (n°0000984910).",
+    "Developer building cross-platform iOS and Android apps, responsive websites, and Figma-to-code design systems, with App Store and Google Play CI/CD automation. Most recently CTO at Twinkle PLC, adapting Odoo 18 ERP to Ethiopian tax and commercial regulations alongside database migrations and e-tax API integrations. Open to new roles. Odoo 19 Functional certified (n°0001287739) and Odoo 18 Functional certified (n°0000984910).",
 
   heroStats: [
     {

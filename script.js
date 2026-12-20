@@ -696,7 +696,7 @@
         window.scrollTo(0, 0);
         document.title = "All Work — Mihretab Melak";
       } else {
-        document.title = "Mihretab Melak — Senior Flutter Developer & Full-Stack Engineer";
+        document.title = "Mihretab Melak — Developer · Addis Ababa · Fintech, ERP & Certified Odoo v18/19";
         const target = h && document.getElementById(h);
         if (target) target.scrollIntoView();
       }

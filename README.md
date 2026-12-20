@@ -1,6 +1,6 @@
 # Mihretab Melak — Portfolio & CV
 
-Personal portfolio and printable résumé for **Mihretab Melak**, Senior Flutter Developer & Full-Stack Engineer based in Addis Ababa, Ethiopia.
+Personal portfolio and printable résumé for **Mihretab Melak**, Developer based in Addis Ababa, Ethiopia.
 
 Live site: [mire8.github.io](https://mire8.github.io/) · Résumé: [mire8.github.io/cv.html](https://mire8.github.io/cv.html)
 
