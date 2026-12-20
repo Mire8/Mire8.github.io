@@ -1,7 +1,13 @@
-# Mire8.github.io — Portfolio of Mihretab Melak
+# Portfolio — Mihretab Melak
 
-Clean static portfolio and printable CV for Mihretab Melak, Senior Flutter Developer & Full-Stack Engineer, Addis Ababa.
+Portfolio and printable CV for a Flutter and fintech engineer and Odoo 18/19 implementer based in Addis Ababa, Ethiopia.
 
-Live: https://mire8.github.io/ · CV: https://mire8.github.io/cv.html
+- Live portfolio: https://mire8.github.io/
+- Printable CV: https://mire8.github.io/cv.html
+- GitHub profile: https://github.com/Mire8
 
-No build step: `index.html` and `cv.html` are self-contained (inline CSS), assets in `assets/`.
+## Focus
+
+Flutter mobile apps, fintech and payment integrations, cloud infrastructure, and Odoo ERP localization for Ethiopian businesses.
+
+The site is a static portfolio. Client code is private; project summaries describe selected work and do not include proprietary source.
