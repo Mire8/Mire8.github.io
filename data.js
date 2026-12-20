@@ -296,7 +296,9 @@ window.PORTFOLIO_DATA = {
       xp: "",
       rank: "",
       completedModules: "",
-      profileUrl: "https://www.odoo.com/profile/user/9392843",
+      profileUrl: "https://www.odoo.com/slides/odoo-19-functional-certification-502",
+      pdfUrl: "assets/certificates/odoo-19-functional-certification.pdf",
+      imageUrl: "assets/certificates/odoo-19-functional-certification.jpg",
     },
     {
       id: "odoo-18",
@@ -314,7 +316,9 @@ window.PORTFOLIO_DATA = {
       rank: "Living Legend",
       completedModules:
         "Inventory · PLM · Barcode · Documents · Sign · Appointments · Knowledge · Rental (100%)",
-      profileUrl: "https://www.odoo.com/profile/user/9392843",
+      profileUrl: "https://www.odoo.com/slides/odoo-18-functional-certification-442",
+      pdfUrl: "assets/certificates/odoo-18-functional-certification.pdf",
+      imageUrl: "assets/certificates/odoo-18-functional-certification.jpg",
     },
   ],
 
@@ -329,7 +333,9 @@ window.PORTFOLIO_DATA = {
     xp: "",
     rank: "",
     completedModules: "",
-    profileUrl: "https://www.odoo.com/profile/user/9392843",
+    profileUrl: "https://www.odoo.com/slides/odoo-19-functional-certification-502",
+    pdfUrl: "assets/certificates/odoo-19-functional-certification.pdf",
+    imageUrl: "assets/certificates/odoo-19-functional-certification.jpg",
   },
 
   certifications: [
@@ -337,13 +343,13 @@ window.PORTFOLIO_DATA = {
       when: "12/19/2026",
       title: "Odoo 19 Functional Certification",
       issuer: "Odoo S.A. · n°0001287739",
-      url: "https://www.odoo.com/profile/user/9392843",
+      url: "https://www.odoo.com/slides/odoo-19-functional-certification-502",
     },
     {
       when: "12/26/2025",
       title: "Odoo 18 Functional Certification",
       issuer: "Odoo S.A. · n°0000984910 · 17,888 XP (Living Legend)",
-      url: "https://www.odoo.com/profile/user/9392843",
+      url: "https://www.odoo.com/slides/odoo-18-functional-certification-442",
     },
   ],
 

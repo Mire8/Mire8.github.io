@@ -381,6 +381,20 @@
         viewBtn.dataset.certId = c.id || String(idx);
         viewBtn.setAttribute("aria-label", `View ${c.title} certificate`);
         actionRow.appendChild(viewBtn);
+        if (c.pdfUrl) {
+          const pdfLink = el("a", "lnk", "Certificate PDF ↗");
+          pdfLink.href = c.pdfUrl;
+          pdfLink.target = "_blank";
+          pdfLink.rel = "noopener noreferrer";
+          actionRow.appendChild(pdfLink);
+        }
+        if (c.profileUrl) {
+          const verifyLink = el("a", "lnk", "Verify on Odoo ↗");
+          verifyLink.href = c.profileUrl;
+          verifyLink.target = "_blank";
+          verifyLink.rel = "noopener noreferrer";
+          actionRow.appendChild(verifyLink);
+        }
         cardWrap.appendChild(actionRow);
 
         flipsWrap.appendChild(cardWrap);
