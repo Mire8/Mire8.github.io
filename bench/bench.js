@@ -1,3 +1,6 @@
+import { t, firstLang } from '../js/lang.js';
+await firstLang();
+
 // The cables are real ropes: a chain of points that keep their distance and fall.
 // The payment logic is the part I get hired for: nothing is lost when a cable is out,
 // and nothing is booked twice when a message arrives twice.
@@ -22,7 +25,7 @@ class Wire {
     bench.append(this.el);
     this.listen();
   }
-  label() { this.el.setAttribute('aria-label', `${this.plugged ? 'Unplug' : 'Plug in'} the cable ${this.name}`); }
+  label() { this.el.setAttribute('aria-label', t(this.plugged ? 'Unplug the cable {name}' : 'Plug in the cable {name}', { name: t(this.name) })); }
   place(first) {
     this.a = portXY(this.from); this.b = portXY(this.to);
     this.vertical = Math.abs(this.b.y - this.a.y) > Math.abs(this.b.x - this.a.x) * 1.1 && innerWidth < 1240;
@@ -72,11 +75,11 @@ class Wire {
     this.plugged = false; this.label();
     const lost = this.pulses.splice(0);
     lost.forEach(l => l.fail && l.fail());
-    if (!lost.length) say(`You pulled the cable ${this.name}. Pay another invoice and see where the money waits.`);
+    if (!lost.length) say(t('You pulled the cable {name}. Pay another invoice and see where the money waits.', { name: t(this.name) }));
   }
   push() {
     this.plugged = true; this.label();
-    say(`Cable ${this.name} is back in.`);
+    say(t('The cable {name} is back in.', { name: t(this.name) }));
     flushAll();
   }
   send(colour, done, fail) {
@@ -207,7 +210,7 @@ function showInvoices(flash) {
   $('#rows').replaceChildren(...invoices.map(v => {
     const tr = document.createElement('tr');
     tr.className = (v.state === 'paid' ? 'paid' : '') + (flash === v ? ' flash' : '');
-    for (const t of [v.no, `ETB ${birr(v.amount)}`, v.state === 'paid' ? 'Paid' : 'Open']) tr.insertCell().textContent = t;
+    for (const cell of [v.no, `ETB ${birr(v.amount)}`, t(v.state === 'paid' ? 'Paid' : 'Not paid')]) tr.insertCell().textContent = cell;
     return tr;
   }));
   $('#taken').textContent = birr(taken); $('#booked').textContent = birr(booked);
@@ -224,22 +227,22 @@ function pay() {
   const via = document.querySelector('input[name=via]:checked').value, g = gates[via];
   const inv = invoices.find(v => v.state === 'open');
   if (!g.pay.plugged) {
-    set($('#phone-status'), `Can’t reach ${names[via]}. Nothing was charged.`, 'bad');
-    say('That cable is out, so the payment never started. The customer keeps their money and can try again.');
+    set($('#phone-status'), t('Can’t reach {name}. Nothing was charged.', { name: names[via] }), 'bad');
+    say(t('That cable is out, so the payment never started. The customer keeps their money and can try again.'));
     return;
   }
   $('#pay').disabled = true;
-  set($('#phone-status'), 'Paying');
+  set($('#phone-status'), t('Paying'));
   const p = { ref: `QK${++refs}`, inv, via };
   g.pay.send('#fff', () => {
     inv.state = 'sent'; taken += inv.amount; topUp();
-    set($('#phone-status'), 'Paid. Thank you.', 'ok'); $('#pay').disabled = false;
-    set(g.el, `Took ETB ${birr(inv.amount)}`, 'ok');
+    set($('#phone-status'), t('Paid. Thank you.'), 'ok'); $('#pay').disabled = false;
+    set(g.el, t('Took ETB {n}', { n: birr(inv.amount) }), 'ok');
     g.out.push(p); showInvoices(); flushGate(via);
   }, () => {
     $('#pay').disabled = false;
-    set($('#phone-status'), 'Connection dropped. Nothing was charged.', 'bad');
-    say('You cut the line mid-payment. It was never confirmed, so nobody was charged.');
+    set($('#phone-status'), t('Connection dropped. Nothing was charged.'), 'bad');
+    say(t('You cut the line mid-payment. It was never confirmed, so nobody was charged.'));
   });
 }
 
@@ -249,21 +252,21 @@ function flushGate(via) {
   const p = g.out[0];
   const failed = () => {
     g.busy = false; g.tries++;
-    set(g.el, `Callback for ${p.ref} not delivered. Try ${g.tries}, trying again.`, 'bad');
-    say(`${names[via]} has the money and can’t tell Odoo yet. It keeps trying, and the difference shows what is still on its way.`);
+    set(g.el, t('Callback for {ref} not delivered. Try {n}, trying again.', { ref: p.ref, n: g.tries }), 'bad');
+    say(t('{name} has the money and can’t tell Odoo yet. It keeps trying, and the difference shows what is still on its way.', { name: names[via] }));
     g.timer = setTimeout(() => flushGate(via), 2200);
   };
   if (!g.back.plugged) return failed();
   g.busy = true;
-  g.back.send('#fff', () => { g.busy = false; g.tries = 0; g.out.shift(); set(g.el, 'Callback delivered', 'ok'); receive(p); flushGate(via); }, failed);
+  g.back.send('#fff', () => { g.busy = false; g.tries = 0; g.out.shift(); set(g.el, t('Callback delivered'), 'ok'); receive(p); flushGate(via); }, failed);
 }
 
 function receive(p) {
   last = p; $('#again').disabled = false;
   step('#step-real', 'yes'); step('#step-new'); step('#step-book');
   if (seen.has(p.ref)) {
-    step('#step-new', 'no'); modStatus(`${p.ref} came in before. Ignored.`, 'ok');
-    say('Same callback, second time. The module has seen that reference, so nothing is booked twice.');
+    step('#step-new', 'no'); modStatus(t('{ref} came in before. Ignored.', { ref: p.ref }), 'ok');
+    say(t('Same callback, second time. The module has seen that reference, so nothing is booked twice.'));
     return;
   }
   seen.add(p.ref); step('#step-new', 'yes'); queue.push(p); flushQueue();
@@ -273,17 +276,17 @@ function flushQueue() {
   if (!queue.length || handing) return;
   const p = queue[0];
   if (!wires.book.plugged) {
-    modStatus(`Holding ${queue.length} for Odoo`, 'bad');
-    say('Odoo is out of reach, so my module keeps the payment and waits. Plug the cable back in.');
+    modStatus(t('Holding {n} for Odoo', { n: queue.length }), 'bad');
+    say(t('Odoo is out of reach, so my module keeps the payment and waits. Plug the cable back in.'));
     return;
   }
   handing = true;
   wires.book.send('#fff', () => {
-    handing = false; queue.shift(); step('#step-book', 'yes'); modStatus('Listening');
+    handing = false; queue.shift(); step('#step-book', 'yes'); modStatus(t('Listening'));
     p.inv.state = 'paid'; booked += p.inv.amount; showInvoices(p.inv);
-    say(taken === booked
-      ? `Invoice ${p.inv.no} is paid and reconciled. Difference zero. Try it again with a plug pulled out.`
-      : `Invoice ${p.inv.no} is in. Still catching up on the rest.`);
+    say(t(taken === booked
+      ? 'Invoice {no} is paid and reconciled. Difference zero. Try it again with a plug pulled out.'
+      : 'Invoice {no} is in. Still catching up on the rest.', { no: p.inv.no }));
     flushQueue();
   }, () => { handing = false; flushQueue(); });
 }
@@ -295,7 +298,7 @@ $('#pay').addEventListener('click', () => { touched = true; pay(); });
 if (!calm) setTimeout(() => { if (!touched && onscreen && scrollY < 200 && all.every(w => w.plugged)) pay(); }, 1500);
 $('#again').addEventListener('click', () => {
   const back = gates[last.via].back, p = last;
-  if (!back.plugged) { say('That cable is out. Plug it back in, then send the callback again.'); return; }
+  if (!back.plugged) { say(t('That cable is out. Plug it back in, then send the callback again.')); return; }
   back.send('#ffd9e1', () => receive(p));
 });
 

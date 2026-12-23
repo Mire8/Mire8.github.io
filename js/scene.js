@@ -6,6 +6,9 @@ import {
 } from './vendor/three.min.js';
 import { COLS, SLACK, drawName } from './name.js';
 
+// The same woven picture that closes every page also goes around the coffee pot.
+const weave = new Image(); weave.src = new URL('../img/hem.webp', import.meta.url); await weave.decode().catch(() => {});
+
 const SX = 20, SY = 8, FOV = 32, CAM = 10;
 const TALL = 2 * CAM * Math.tan(FOV / 2 * Math.PI / 180);
 const mod = (a, n) => ((a % n) + n) % n;
@@ -86,14 +89,9 @@ export function createScene(canvas, images, on) {
     const body = smooth([[0, -1], [.4, -1], [.74, -.86], [.93, -.52], [.9, -.14], [.68, .16], [.4, .36], [.25, .56], [.2, .86], [.2, 1.2], [.24, 1.44], [.33, 1.6], [.3, 1.63], [.2, 1.5], [.15, 1.2]], 84);
     pot.add(new Mesh(new LatheGeometry(body, 56), clay({ side: DoubleSide })));
     // A woven tibeb border around the belly, in the accent colors.
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 96; const x = c.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 96);
-    const inks = ['#b8402f', '#26407f', '#dda33a', '#0f6a4c'], cell = 8;
-    for (let k = 0; k < 16; k++) for (let a = -4; a <= 4; a++) for (let b = -5; b <= 5; b++) {
-      const r = Math.abs(a) + Math.abs(b); if (r > 4 || r === 2) continue;
-      x.fillStyle = r < 2 ? inks[(k + 2) % 4] : inks[k % 4]; x.fillRect(k * 64 + 28 + a * cell - 0, 44 + b * cell, cell, cell);
-    }
-    x.fillStyle = '#4b2f22'; x.fillRect(0, 0, 1024, 7); x.fillRect(0, 89, 1024, 7);
+    const c = document.createElement('canvas'); c.width = 2304; c.height = 140; const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 2304, 140);
+    if (weave.naturalWidth) for (let k = 0; k < 6; k++) x.drawImage(weave, k * 384, 0, 384, 140);
     const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8;
     const band = body.filter(p => p.y > -.56 && p.y < -.2).map(p => new Vector2(p.x + .012, p.y));
     pot.add(new Mesh(new LatheGeometry(band, 56), clay({ color: 0xffffff, map: t, roughness: .7, clearcoat: .15 })));
