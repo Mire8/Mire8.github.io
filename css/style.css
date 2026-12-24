@@ -125,7 +125,7 @@ body[data-view=list] footer.bar,body[data-view=list] header.bar{background:var(-
 .loader div{position:absolute;inset:0;overflow:hidden}.loader canvas{position:absolute;top:0;will-change:transform}
 .loader p{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;justify-content:space-between}
 #pct{background:var(--bg);padding:.06em .12em 0 0}
-.loader i{order:2;width:clamp(7.5rem,16vw,14rem);aspect-ratio:3/2;border-radius:.625rem;background:url(../img/covers.webp) 0 0/300% 300%}
+.loader i{order:2;width:clamp(7.5rem,16vw,14rem);aspect-ratio:3/2;border-radius:.625rem;background:url(../img/covers.webp?v=4) 0 0/400% 300%}
 .loader.done{opacity:0;pointer-events:none}
 .curtain{position:fixed;inset:0;z-index:40;display:flex;pointer-events:none;visibility:hidden}
 .curtain.on{visibility:visible}
