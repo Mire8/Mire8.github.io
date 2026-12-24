@@ -11,6 +11,8 @@ Every page has its own address now, such as `/tarik/` or `/odoo/`, with its own 
 - The first screen opens as a still picture and the 3D is built when you first move, tap or press a key. Before, the page froze while it was being built
 - Spiral and slider are the two ways to browse. Grid and list are gone
 - A new photo of me on the profile page, the three CVs and the contact card, cropped and toned to fit each place
+- A woven frame around that photo. It weaves itself side by side when you reach it, and the photo drifts a little behind it as you scroll
+- The two small pictures inside the profile text are gone, so it reads as one sentence
 - Icons instead of words on the buttons in the header and at the end of each page
 - Computers without a graphics chip keep the still picture and get a plain list of work
 - All new texts are translated into Amharic, Arabic, French, Spanish and Chinese
