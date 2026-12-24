@@ -20,9 +20,24 @@ Flutter and Odoo developer in Addis Ababa, Ethiopia. Looking for a Flutter or Od
 
 ## CV
 
-- Everything: mihretab-melak-cv.pdf
-- For Flutter jobs: mihretab-melak-cv-flutter.pdf
-- For Odoo jobs: mihretab-melak-cv-odoo.pdf
+- [Everything](https://mire8.github.io/mihretab-melak-cv.pdf)
+- [For Flutter jobs](https://mire8.github.io/mihretab-melak-cv-flutter.pdf)
+- [For Odoo jobs](https://mire8.github.io/mihretab-melak-cv-odoo.pdf)
+
+## Pages
+
+- [M-Pesa and Chapa in Odoo](https://mire8.github.io/payments/): how the payment modules work, with a model to try
+- [Tarik](https://mire8.github.io/tarik/): the streaming app
+- [Odoo 18 for Ethiopia](https://mire8.github.io/odoo/): tax rules and invoices, with a till to try
+- [Odoo certificates](https://mire8.github.io/certificates/): versions 18 and 19
+- [Gebeya](https://mire8.github.io/gebeya/): shop app concept
+- [Fetan](https://mire8.github.io/fetan/): food delivery concept
+- [Tikete](https://mire8.github.io/tikete/): event ticket concept
+- [Profile](https://mire8.github.io/profile/): jobs and skills
+- [How I work](https://mire8.github.io/process/): six steps
+- [Questions](https://mire8.github.io/questions/): price, versions, time zones
+- [Contact](https://mire8.github.io/contact/): every way to reach me
+- [CV](https://mire8.github.io/cv/): three versions
 
 ## Contact
 

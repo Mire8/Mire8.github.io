@@ -1,0 +1,27 @@
+{
+  "name": "Mihretab Melak",
+  "short_name": "Mihretab",
+  "description": "Mihretab Melak builds phone apps in Flutter and makes Odoo work the way business works in Addis Ababa, with M-Pesa, Chapa and Ethiopian tax.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "minimal-ui",
+  "background_color": "#452b1f",
+  "theme_color": "#452b1f",
+  "icons": [
+    {
+      "src": "img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
