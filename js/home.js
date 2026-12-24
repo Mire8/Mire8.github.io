@@ -3,7 +3,7 @@ import { $, $$, calm, wait, root, body, ROOT, small } from './kit.js';
 import { t } from './lang.js';
 import { WORK, VIEWS } from './places.js';
 
-// The first screen: loading, the 3D scene and the four ways to look at the work.
+// The first screen: loading, the 3D scene and the two ways to look at the work.
 const canvas = $('#gl'), cursor = $('#cursor'), peek = $('#peek'), langList = $('#lang-list'), menu = $('#menu');
 const colors = () => { const css = getComputedStyle(root); return [css.getPropertyValue('--bg').trim(), css.getPropertyValue('--line').trim(), '#452b1f']; };
 
@@ -18,7 +18,7 @@ function strong() {
 }
 
 export async function open({ go, view: wanted, page }) {
-  let gl = null, view = 'hero', covered = !!page, current = 0, down = null, wheelLock = 0;
+  let gl = null, later = false, building = null, clear = () => {}, view = 'hero', asked = 'hero', covered = !!page, current = 0, down = null, wheelLock = 0;
   const to = v => go(v === 'home' ? ROOT : `${ROOT}#${v}`);
 
   // ---------- the browsing views ----------
@@ -28,6 +28,8 @@ export async function open({ go, view: wanted, page }) {
     nowText.classList.remove('swap'); void nowText.offsetWidth; nowText.classList.add('swap');
   }
   function setView(v, jump) {
+    asked = v; // someone can change their mind while the scene is being built
+    if (!gl && later && v !== 'hero') { build().then(() => { if (asked === v) setView(v, jump); }); return; }
     if (!gl && v !== 'hero') v = 'list';
     view = v; body.dataset.view = v; $$('.views a').forEach(a => { a.dataset.to === v ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
     if (!gl) return; if (v === 'list') { gl.stop(); hideCursor(); } else { gl.go(v, jump); if (!covered) gl.start(); }
@@ -35,38 +37,69 @@ export async function open({ go, view: wanted, page }) {
 
   // ---------- loading: the name is woven thread by thread as the real files arrive ----------
   async function load() {
-    const loader = $('#loader'), pct = $('#pct'), flick = $('#flick'), c = $('#weave'), ctx = c.getContext('2d'), src = document.createElement('canvas'), light = !strong();
-    let w, h, k, name; const fit = () => { w = innerWidth; h = innerHeight; k = Math.min(devicePixelRatio || 1, 2); c.width = w * k; c.height = h * k; name = drawName(src, w, h, k, getComputedStyle(root).getPropertyValue('--ink')); };
+    const loader = $('#loader'), pct = $('#pct'), flick = $('#flick'), box = $('#weave'), src = document.createElement('canvas'), now = page || wanted !== 'home';
+    // The name is cut into strips that hang down like threads. Only their position moves, which the graphics chip
+    // does by itself, so they keep gliding while the scene is being built.
+    const strips = innerWidth < 761 ? COLS / 6 : COLS / 2, slack = i => SLACK[Math.floor(i * COLS / strips)]; let threads = [], moves = [];
+    const hang = i => `translateY(${-slack(i) * 125}vh)`;
+    const fit = () => {
+      const w = innerWidth, h = innerHeight, k = Math.min(devicePixelRatio || 1, 2); drawName(src, w, h, k, getComputedStyle(root).getPropertyValue('--ink'));
+      const cut = i => Math.round(i * src.width / strips);
+      threads = Array.from({ length: strips }, (_, i) => { const s = document.createElement('canvas'); s.width = cut(i + 1) - cut(i); s.height = src.height; s.style.cssText = `left:${cut(i) / k}px;width:${s.width / k}px;height:${h}px`; s.getContext('2d').drawImage(src, -cut(i), 0); return s; });
+      box.replaceChildren(...threads);
+    };
+    const drop = ms => { moves = calm ? [] : threads.map((s, i) => s.animate([{ transform: hang(i) }, { transform: `translateY(${-slack(i) * 22}vh)` }], { duration: ms, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'both' })); };
+    const tie = () => Promise.all(threads.map((s, i) => { if (calm || !moves[i]) return null; const now = getComputedStyle(s).transform; moves[i].cancel(); return s.animate([{ transform: now }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,0,.1,1)', fill: 'both' }).finished; }));
     const font = Promise.race([document.fonts.load('880 40px Display'), wait(2500)]);
-    let done = 0, shown = 0; const count = p => p.then(v => { done++; return v; });
+    let done = 0; const count = p => p.then(v => { done++; return v; });
     const sheet = new Image(); sheet.src = `${ROOT}img/thumbs.webp`;
-    const parts = [count(sheet.decode()), ...(light ? [] : [count(import('./scene.js')), count(import('./vendor/three.min.js'))])], total = parts.length;
-    parts.forEach(p => p.catch(() => {}));
+    const parts = [count(sheet.decode()), ...(now ? [count(import('./scene.js')), count(import('./vendor/three.min.js'))] : [])], total = parts.length;
+    theSheet = sheet; parts.forEach(p => p.catch(() => {}));
     await font; fit(); addEventListener('resize', fit);
     let again = null; try { again = sessionStorage.getItem('seen'); sessionStorage.setItem('seen', '1'); } catch { /* private window */ }
-    const min = calm || page || document.hidden ? 0 : again ? 500 : 1300, t0 = performance.now(); // nobody sits through the long one twice
-    let last = 0, f = 0, stop = false;
-    const finish = new Promise(ok => {
-      const draw = now => {
-        const real = done / total, timed = min ? Math.min(1, (now - t0) / min) : 1; shown += (Math.min(real, timed) - shown) * (min ? .16 : .5); if (real === 1 && timed === 1 && shown > .99) shown = 1;
-        pct.textContent = Math.round(shown * 100); const e = calm ? 0 : Math.pow(1 - shown, 2.2); ctx.clearRect(0, 0, c.width, c.height);
-        const cw = c.width / COLS; for (let i = 0; i < COLS; i++) { const x = Math.round(i * cw), x2 = Math.round((i + 1) * cw); ctx.drawImage(src, x, 0, x2 - x, src.height, x, -SLACK[i] * e * 1.25 * c.height, x2 - x, c.height); }
-        if (now - last > 150 && sheet.naturalWidth) { last = now; flick.hidden = false; flick.style.backgroundPosition = `${f % 4 / 3 * 100}% ${Math.floor(f / 4) % 2 * 100}%`; f++; }
-        if (shown === 1 || stop) ok(); else requestAnimationFrame(draw);
-      }; requestAnimationFrame(draw);
-      // Nothing is drawn in a tab nobody is looking at, so that tab doesn't wait for the drawing.
-      if (document.hidden) Promise.all(parts).then(ok, ok); else document.addEventListener('visibilitychange', () => Promise.all(parts).then(ok, ok), { once: true });
-    });
+    const min = calm || page || document.hidden ? 0 : again ? 350 : 1000, t0 = performance.now(); // nobody sits through the long one twice
+    drop(min || 1);
+    let f = 0, part = 0; const tick = () => {
+      part = Math.max(part, Math.min(done / total, min ? (performance.now() - t0) / min : 1)); pct.textContent = Math.round(part * 99);
+      if (sheet.naturalWidth) { flick.hidden = false; flick.style.backgroundPosition = `${f % 4 / 3 * 100}% ${Math.floor(f / 4) % 2 * 100}%`; f++; }
+    }, ticking = setInterval(tick, 150); tick();
     try {
-      const [, m] = await Promise.all(parts);
-      if (!light) gl = m.createScene(canvas, { sheet, focus: WORK.map(p => p.focus), active: onActive });
-    } catch (err) { console.warn('3D is not available here, showing the list instead.', err); }
-    if (!gl) still(name, fit); await finish;
-    removeEventListener('resize', fit); body.classList.remove('loading'); loader.classList.add('done'); setTimeout(() => loader.remove(), calm ? 0 : 650);
-    if (gl) sharpen();
+      await Promise.all(parts); later = true; if (now) await build(sheet);
+    } catch (err) { later = false; console.warn('3D is not available here, showing the list instead.', err); }
+    if (!gl) still();
+    if (later && !gl) onWake(() => build(sheet).catch(() => {}));
+    // Nothing moves in a tab nobody is looking at, so that tab doesn't wait for the threads.
+    const seen = document.hidden ? null : new Promise(ok => document.addEventListener('visibilitychange', ok, { once: true }));
+    if (seen) await Promise.race([wait(Math.max(0, min - (performance.now() - t0))).then(tie), seen]);
+    clearInterval(ticking); pct.textContent = 100; removeEventListener('resize', fit); body.classList.remove('loading'); loader.classList.add('done'); setTimeout(() => loader.remove(), calm ? 0 : 650);
+  }
+  // The 3D scene is heavy, so the first screen opens as a still picture and the scene is built when the visitor
+  // first moves, taps or presses a key. Someone who only looks gets it after a while too.
+  let theSheet = null;
+  function onWake(f) {
+    const events = ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart'];
+    const once = () => { events.forEach(n => removeEventListener(n, once)); clearTimeout(timer); setTimeout(f, 30); }, timer = setTimeout(once, 9000);
+    events.forEach(n => addEventListener(n, once, { passive: true }));
+    // The files come in quietly, so a slow connection doesn't delay the scene once it's wanted.
+    setTimeout(() => {
+      for (const f of ['scene', 'vendor/three.min']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = `${ROOT}js/${f}.js`; l.fetchPriority = 'low'; document.head.append(l); }
+      new Image().src = `${ROOT}img/hem.webp`;
+    }, 2500);
+  }
+  function build(sheet) {
+    theSheet = sheet || theSheet;
+    return building ||= (async () => {
+      try {
+        if (!strong()) { later = false; body.classList.add('no-gl'); return; }
+        const [m] = await Promise.all([import('./scene.js'), import('./vendor/three.min.js')]);
+        const g = m.createScene(canvas, { sheet: theSheet, focus: WORK.map(p => p.focus), active: onActive });
+        await g.prepare(...colors()); gl = g; later = false; clear(); sharpen(); if (!covered && view !== 'list') gl.start();
+      } catch (err) { later = false; body.classList.add('no-gl'); console.warn('3D is not available here, showing the list instead.', err); }
+    })();
   }
   // The covers start as thumbnails cut from one small file, and the sharp ones follow one by one.
   async function sharpen() {
+    await wait(700); // the loading screen fades out first
     for (let i = 0; i < WORK.length; i++) {
       const n = (current + i) % WORK.length, url = small ? WORK[n].thumb : WORK[n].pic;
       try {
@@ -78,9 +111,10 @@ export async function open({ go, view: wanted, page }) {
   }
   // Without 3D the name and the pot stand still, and the work opens as a list.
   function still() {
-    body.classList.add('no-gl'); const c = document.createElement('canvas'), pot = new Image(); c.className = 'still'; pot.className = 'still-pot'; pot.alt = ''; pot.src = `${ROOT}img/pot.webp`; canvas.after(c, pot);
+    body.classList.toggle('no-gl', !later); const c = document.createElement('canvas'), pot = new Image(); c.className = 'still'; pot.className = 'still-pot'; pot.alt = ''; pot.src = `${ROOT}img/pot.webp`; canvas.after(c, pot);
     const place = () => { const n = drawName(c, innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 2), getComputedStyle(root).getPropertyValue('--ink')), s = potRoom(n, innerWidth, innerHeight); pot.style.cssText = `left:${s.x}px;top:${s.y}px;height:${s.size * 3}px`; };
     place(); addEventListener('resize', place); draws = place;
+    clear = () => { removeEventListener('resize', place); draws = () => {}; c.remove(); pot.style.transition = 'opacity .3s'; pot.style.opacity = 0; setTimeout(() => pot.remove(), 350); };
   }
   let draws = () => {};
 
@@ -90,8 +124,9 @@ export async function open({ go, view: wanted, page }) {
     if (covered || view === 'list' || menu.open) return; if (gl) e.preventDefault();
     const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX, px = e.deltaMode === 1 ? d * 30 : d;
     if (view === 'hero') { if (Math.abs(px) > 6 && performance.now() > wheelLock) { wheelLock = performance.now() + 900; to('work'); } return; }
-    if (performance.now() < wheelLock || view === 'grid') return; gl.push(Math.max(-1.2, Math.min(1.2, px * .0032)));
+    if (performance.now() < wheelLock) return; gl.push(Math.max(-1.2, Math.min(1.2, px * .0032)));
   }, { passive: false });
+  canvas.addEventListener('click', () => { if (!gl && later && view === 'hero') to('work'); });
   canvas.addEventListener('pointerdown', e => { if (!gl || (e.pointerType === 'mouse' && e.button)) return; try { canvas.setPointerCapture(e.pointerId); } catch { /* synthetic */ } down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, far: 0, id: e.pointerId, start: gl.goal, speed: 0 }; gl.down(true); gl.pointer(e.clientX, e.clientY, true); });
   canvas.addEventListener('pointermove', e => {
     if (!gl) return; gl.pointer(e.clientX, e.clientY, true);
@@ -116,16 +151,11 @@ export async function open({ go, view: wanted, page }) {
   });
   $('#back').addEventListener('click', () => gl?.nudge(-1)); $('#forth').addEventListener('click', () => gl?.nudge(1));
 
-  // ---------- list filter ----------
-  $$('#filter button').forEach(b => b.addEventListener('click', () => {
-    $$('#filter button').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('#rows li').forEach(li => { li.hidden = !!b.dataset.kind && li.dataset.kind !== b.dataset.kind; }); $('#list').scrollTop = 0;
-  }));
-
   // ---------- cursor label ----------
   function moveCursor(e) {
     if (view === 'hero') { hideCursor(); return; }
     const i = down ? -1 : gl.hover(e.clientX, e.clientY); cursor.textContent = i >= 0 ? t('Open {name}', { name: t(WORK[i % WORK.length].name) }) : t('Drag'); const show = i >= 0 || (down && down.far > 9);
-    cursor.classList.toggle('on', !!show); canvas.style.cursor = i >= 0 ? 'pointer' : ''; if (view === 'grid' && i >= 0 && i % WORK.length !== current) onActive(i % WORK.length); cursor.style.transform = `translate(${Math.min(e.clientX + 16, innerWidth - cursor.offsetWidth - 10)}px,${e.clientY + 18}px)`;
+    cursor.classList.toggle('on', !!show); canvas.style.cursor = i >= 0 ? 'pointer' : ''; cursor.style.transform = `translate(${Math.min(e.clientX + 16, innerWidth - cursor.offsetWidth - 10)}px,${e.clientY + 18}px)`;
   }
   function hideCursor() { cursor.classList.remove('on'); }
   $$('#rows a').forEach(a => {
