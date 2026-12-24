@@ -14,7 +14,7 @@ Then open http://localhost:8000.
 
 - `index.html` is the first screen. Every other page has its own folder, such as `tarik/index.html`, so each one has its own address, title and preview picture.
 - `js/main.js` moves between pages. It fetches the next page's file and swaps it in, so there is no reload. It also runs the menu, theme, clock and language button.
-- `js/home.js` runs the first screen: loading, the 3D scene and the four ways to browse. It only loads there.
+- `js/home.js` runs the first screen: loading, the 3D scene and the two ways to browse. It only loads there.
 - `js/pages/` holds what a single page needs, like the receipt till on the Odoo page.
 - `js/places.js` is the list of pages, for the menu, the search and the 3D cards.
 - `js/lang.js` switches the language. The page is written in English, and each file in `lang/` pairs an English text with its translation. Anything missing there stays English.

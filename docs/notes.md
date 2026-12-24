@@ -19,7 +19,11 @@ Lighthouse 13.9.1, phone settings, first page, on a test machine without a graph
 | Speed index | 12.3 s | 2.1 s |
 | Downloaded | 617 KB | 188 KB |
 
-Most of that comes from skipping the 3D, so a phone with a graphics chip will not see the same jump.
+Those numbers are from before the change below, and most of the gain came from skipping the 3D.
+
+## Why the 3D waits for you
+
+Building the scene takes the browser a moment, and doing that during loading made everything stutter. Now the first screen is a still picture of the same thing. The scene is built at the first movement, tap or key press, or after nine seconds, and then takes the picture's place. The loading threads are separate strips that only move, which the graphics chip does by itself, so they keep gliding even when the page is busy.
 
 ## Tax rules in the till
 
