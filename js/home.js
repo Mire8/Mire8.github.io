@@ -18,7 +18,7 @@ function strong() {
 }
 
 export async function open({ go, view: wanted, page }) {
-  let gl = null, later = false, building = null, clear = () => {}, view = 'hero', asked = 'hero', covered = !!page, current = 0, down = null, wheelLock = 0;
+  let gl = null, later = false, building = null, clear = () => $('.still-pot')?.remove(), view = 'hero', asked = 'hero', covered = !!page, current = 0, down = null, wheelLock = 0;
   const to = v => go(v === 'home' ? ROOT : `${ROOT}#${v}`);
 
   // ---------- the browsing views ----------
@@ -114,7 +114,7 @@ export async function open({ go, view: wanted, page }) {
   }
   // Without 3D the name and the pot stand still, and the work opens as a list.
   function still() {
-    body.classList.toggle('no-gl', !later); const c = document.createElement('canvas'), pot = new Image(); c.className = 'still'; pot.className = 'still-pot'; pot.alt = ''; pot.src = `${ROOT}img/pot.webp`; canvas.after(c, pot);
+    body.classList.toggle('no-gl', !later); const c = document.createElement('canvas'), pot = $('.still-pot') || new Image(); c.className = 'still'; if (!pot.src) { pot.className = 'still-pot'; pot.alt = ''; pot.src = `${ROOT}img/pot.webp`; } canvas.after(c, pot);
     const place = () => { const n = drawName(c, innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 2), getComputedStyle(root).getPropertyValue('--ink')), s = potRoom(n, innerWidth, innerHeight); pot.style.cssText = `left:${s.x}px;top:${s.y}px;height:${s.size * 3}px`; };
     place(); addEventListener('resize', place); draws = place;
     clear = () => { removeEventListener('resize', place); draws = () => {}; c.remove(); pot.style.transition = 'opacity .3s'; pot.style.opacity = 0; setTimeout(() => pot.remove(), 350); };
