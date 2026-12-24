@@ -10,7 +10,7 @@ export const PLACES = [
   { id: 'fetan', name: 'Fetan', title: 'Fetan, a food delivery app, Mihretab Melak', line: 'Food delivery, my own idea', words: 'Food delivery, my own idea', img: 'fetan', at: '62% 66%' },
   { id: 'tikete', name: 'Tikete', title: 'Tikete, an event ticket app, Mihretab Melak', line: 'Event tickets, my own idea', words: 'Event tickets, my own idea', img: 'tikete', at: '46% 4%' },
   { id: 'first', name: 'My old website', title: 'My old website, Mihretab Melak', line: 'Where the last version still lives', words: 'Where the last version still lives', img: 'first', at: '56% 30%' },
-  { id: 'profile', name: 'Profile', title: 'Profile, Mihretab Melak, Flutter and Odoo developer in Addis Ababa', line: 'Where I’ve worked and what I use', words: 'about bio jobs skills experience', img: 'mihretab', at: '50% 22%' },
+  { id: 'profile', name: 'Profile', title: 'Profile, Mihretab Melak, Flutter and Odoo developer in Addis Ababa', line: 'Where I’ve worked and what I use', words: 'about bio jobs skills experience', img: 'next-profile', at: '' },
   { id: 'process', name: 'How I work', title: 'How I work, Mihretab Melak', line: 'Six steps, from the first call to live', words: 'steps process workflow', img: 'next-process', at: '' },
   { id: 'questions', name: 'Questions', title: 'Questions about price, versions and time zones, Mihretab Melak', line: 'Price, versions and time zones', words: 'faq price', img: 'next-questions', at: '' },
   { id: 'contact', name: 'Contact', title: 'Contact Mihretab Melak, Flutter and Odoo developer in Addis Ababa', line: 'Email, WhatsApp, Telegram or a call', words: 'email phone whatsapp telegram qr', img: 'next-contact', at: '' },
