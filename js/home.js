@@ -93,7 +93,10 @@ export async function open({ go, view: wanted, page }) {
         if (!strong()) { later = false; body.classList.add('no-gl'); return; }
         const [m] = await Promise.all([import('./scene.js'), import('./vendor/three.min.js')]);
         const g = m.createScene(canvas, { sheet: theSheet, focus: WORK.map(p => p.focus), active: onActive });
-        await g.prepare(...colors()); gl = g; later = false; clear(); sharpen(); if (!covered && view !== 'list') gl.start();
+        const was = colors(), size = [innerWidth, innerHeight];
+        await g.prepare(...was); gl = g; later = false; clear();
+        if (`${was}` !== `${colors()}`) gl.theme(...colors()); if (`${size}` !== `${[innerWidth, innerHeight]}`) gl.resize(); // changed while it was being built
+        sharpen(); if (!covered && view !== 'list') gl.start();
       } catch (err) { later = false; body.classList.add('no-gl'); console.warn('3D is not available here, showing the list instead.', err); }
     })();
   }
@@ -126,7 +129,14 @@ export async function open({ go, view: wanted, page }) {
     if (view === 'hero') { if (Math.abs(px) > 6 && performance.now() > wheelLock) { wheelLock = performance.now() + 900; to('work'); } return; }
     if (performance.now() < wheelLock) return; gl.push(Math.max(-1.2, Math.min(1.2, px * .0032)));
   }, { passive: false });
-  canvas.addEventListener('click', () => { if (!gl && later && view === 'hero') to('work'); });
+  // A tap or a swipe up on the still picture opens the work too, even if the scene gets ready halfway through it.
+  let early = null;
+  canvas.addEventListener('pointerdown', e => { early = !gl && later && view === 'hero' && !(e.pointerType === 'mouse' && e.button) ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; });
+  addEventListener('pointerup', e => {
+    if (!early || e.pointerId !== early.id) return; const d = early; early = null;
+    if (view === 'hero' && !covered && (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 9 || (e.pointerType !== 'mouse' && d.y - e.clientY > 70))) to('work');
+  });
+  addEventListener('pointercancel', () => { early = null; });
   canvas.addEventListener('pointerdown', e => { if (!gl || (e.pointerType === 'mouse' && e.button)) return; try { canvas.setPointerCapture(e.pointerId); } catch { /* synthetic */ } down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, far: 0, id: e.pointerId, start: gl.goal, speed: 0 }; gl.down(true); gl.pointer(e.clientX, e.clientY, true); });
   canvas.addEventListener('pointermove', e => {
     if (!gl) return; gl.pointer(e.clientX, e.clientY, true);

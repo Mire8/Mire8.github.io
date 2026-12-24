@@ -279,7 +279,7 @@ fieldset .btn:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3p
 .sheet{--u:1.6cqw;text-wrap:pretty;position:relative;aspect-ratio:210/297;overflow:hidden;background:#fff;color:#2a1a12;border-radius:.25rem;padding:6cqw 7cqw 4cqw 9.4cqw;font-size:var(--u);line-height:1.42}
 :root[data-theme=light] .sheet{outline:1px solid var(--line)}
 .band{position:absolute;left:3.4cqw;top:0;bottom:0;width:2.4cqw;background:url(../img/band.webp) 0 0/100% auto}
-.sheet a{text-decoration-color:#bfa595}.reach a{text-decoration:none}.reach a:hover{text-decoration:underline}
+.sheet a{text-decoration-color:#bfa595}.reach a{text-decoration:none}@media screen{.reach a{display:inline-block;padding-block:.2em;min-height:24px}}.reach a:hover{text-decoration:underline}
 .paper[data-cv=full] .sheet{--u:1.62cqw}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:2em}.top img{width:7.6em;height:auto;margin-top:.4em}
 .sheet .who{font-size:4.1em;line-height:1;letter-spacing:-.007em;font-weight:880;margin:0 0 0 -.03em;color:#452b1f}
