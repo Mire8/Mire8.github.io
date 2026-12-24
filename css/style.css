@@ -139,7 +139,6 @@ body[data-view=list] footer.bar,body[data-view=list] header.bar{background:var(-
 .split{display:grid;grid-template-columns:7fr 5fr;gap:2.5rem clamp(2rem,7vw,8rem);align-items:start;margin-block:clamp(1.75rem,3vw,3rem) var(--gap)}
 .split p{max-width:36rem}.split p+p{margin-top:1em}.split .lead{max-width:22em;text-wrap:pretty}.split .lead+p{margin-top:1.75rem}
 .split .acts,.page>.acts{margin-top:2rem}
-.lead img{display:inline-block;height:1.05em;width:1.6em;object-fit:cover;object-position:50% 20%;border-radius:.2em;vertical-align:-.18em}.lead img.wide{object-position:50% 50%}
 .words{max-width:24em;margin-block:clamp(1.75rem,3vw,3rem) 0;text-wrap:balance}
 .words span{transition:opacity .5s,filter .5s}.words span:not(.in){opacity:.18;filter:blur(5px)}
 .facts{border-bottom:1px solid var(--line)}
@@ -173,7 +172,14 @@ dt{color:var(--soft)}.facts dd{font-weight:500;line-height:1.4}
 :root[data-theme=light] .face.back{outline:1.5px solid var(--line);outline-offset:-1.5px}
 
 .page h2{margin-bottom:clamp(1.25rem,2vw,2rem)}
-.me{grid-template-columns:5fr 7fr;margin-top:clamp(2.5rem,5vw,5rem)}.me .facts{margin-top:clamp(2rem,3vw,3rem)}.me>img{display:block;width:100%;height:auto;border-radius:.75rem}
+.me{grid-template-columns:5fr 7fr;margin-top:clamp(2.5rem,5vw,5rem)}.me .facts{margin-top:clamp(2rem,3vw,3rem)}
+/* The portrait sits in a woven frame with mitred corners, and drifts a little behind it as the page scrolls. */
+.frame{--w:clamp(1.75rem,2.7vw,2.75rem);position:relative;align-self:start;padding:calc(var(--w) - 1px)}.frame>div{overflow:clip}.frame img{display:block;width:100%;height:auto;scale:1.1}
+.frame i{position:absolute;background:url(../img/hem.webp) 50% 0/auto 100% round}.frame i:nth-of-type(1),.frame i:nth-of-type(3){height:var(--w)}.frame i:nth-of-type(2),.frame i:nth-of-type(4){width:var(--w);background:url(../img/band.webp) 0 50%/100% auto round}
+.frame i:nth-of-type(1){inset:0 0 auto;clip-path:polygon(0 0,100% 0,calc(100% - var(--w)) 100%,var(--w) 100%)}.frame i:nth-of-type(2){inset:0 0 0 auto;clip-path:polygon(0 var(--w),100% 0,100% 100%,0 calc(100% - var(--w)))}
+.frame i:nth-of-type(3){inset:auto 0 0;clip-path:polygon(var(--w) 0,calc(100% - var(--w)) 0,100% 100%,0 100%)}.frame i:nth-of-type(4){inset:0 auto 0 0;clip-path:polygon(0 0,100% var(--w),100% calc(100% - var(--w)),0 100%)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.frame img{animation:drift linear both;animation-timeline:view()}}}@keyframes drift{from{translate:0 -4.5%}to{translate:0 4.5%}}
+
 summary{cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
 .jobs,.faq{margin-bottom:var(--gap);border-bottom:1px solid var(--line)}
 .jobs details,.faq details{border-top:1px solid var(--line)}
