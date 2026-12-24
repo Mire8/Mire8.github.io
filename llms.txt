@@ -1,0 +1,31 @@
+# Mihretab Melak
+
+Flutter and Odoo developer in Addis Ababa, Ethiopia. Looking for a Flutter or Odoo job, remote or in Addis.
+
+## Work
+
+- M-Pesa and Chapa in Odoo, for Omotic PLC, 2025. Payment provider modules in Python and XML that verify payments, post them in Accounting and match them to invoices and orders.
+- Tarik, for Twinkle PLC, 2025. Streaming app in Flutter for series with episodes under ten minutes. CTO and developer.
+- Odoo 18 for Ethiopia, for Twinkle PLC, 2025 to 2026. Tax codes, invoicing, commercial rules and database migration.
+- Credit scoring app, for Tefer, 2022 to 2024. Senior Flutter developer.
+- Gebeya, Fetan and Tikete. App concepts of my own, not client work.
+
+## Certificates
+
+- Odoo 19 Functional, 19 December 2026, no. 0001287739, score 92.5%
+- Odoo 18 Functional, 26 December 2025, no. 0000984910
+- Google Certified Associate Android Developer, June 2021 to June 2024, no. 2255
+- 32 Odoo courses finished at 100%
+- Check them: https://www.odoo.com/profile/user/9392843
+
+## CV
+
+- Everything: mihretab-melak-cv.pdf
+- For Flutter jobs: mihretab-melak-cv-flutter.pdf
+- For Odoo jobs: mihretab-melak-cv-odoo.pdf
+
+## Contact
+
+- mihretab8melak@gmail.com
+- https://github.com/Mire8
+- https://www.linkedin.com/in/mihretabm

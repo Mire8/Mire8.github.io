@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment bench</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body>
+<p class="say" id="say" aria-live="polite">Pay an invoice. Then pull a plug out and pay another one.</p>
+<section class="bench" id="bench" aria-label="Working model of a payment integration">
+  <div class="part phone" id="phone">
+    <p class="small">Invoice <span id="inv-no"></span></p>
+    <p class="amount">ETB <span id="inv-amt"></span></p>
+    <fieldset>
+      <legend class="vh">Pay with</legend>
+      <label><input type="radio" name="via" id="via-mpesa" value="mpesa" checked> M-Pesa</label>
+      <label><input type="radio" name="via" id="via-chapa" value="chapa"> Chapa</label>
+    </fieldset>
+    <button class="pay" id="pay" type="button">Pay</button>
+    <p class="status" id="phone-status">Ready</p>
+    <i class="port" data-port="phone-mpesa"></i><i class="port" data-port="phone-chapa"></i>
+  </div>
+
+  <div class="gates">
+    <div class="part gate" id="mpesa">
+      <h2>M-Pesa</h2><p class="status">Idle</p>
+      <i class="port in" data-port="mpesa-in"></i><i class="port" data-port="mpesa-out"></i>
+    </div>
+    <div class="part gate" id="chapa">
+      <h2>Chapa</h2><p class="status">Idle</p>
+      <i class="port in" data-port="chapa-in"></i><i class="port" data-port="chapa-out"></i>
+    </div>
+  </div>
+
+  <div class="part module" id="module">
+    <h2>My module</h2>
+    <ul>
+      <li id="step-real">Is this callback real?</li>
+      <li id="step-new">Have I seen it before?</li>
+      <li id="step-book">Hand it to Accounting</li>
+    </ul>
+    <p class="status">Listening</p>
+    <button class="again" id="again" type="button" disabled>Send the last callback twice</button>
+    <i class="port in" data-port="module-in-m"></i><i class="port in" data-port="module-in-c"></i><i class="port" data-port="module-out"></i>
+  </div>
+
+  <div class="part odoo" id="odoo">
+    <h2>Odoo invoices</h2>
+    <table><tbody id="rows"></tbody></table>
+    <dl>
+      <div><dt>Taken from customers</dt><dd id="taken">0</dd></div>
+      <div><dt>Booked in Odoo</dt><dd id="booked">0</dd></div>
+      <div class="diff"><dt>Difference</dt><dd id="diff">0</dd></div>
+    </dl>
+    <i class="port in" data-port="odoo-in"></i>
+  </div>
+  <canvas id="wires" aria-hidden="true"></canvas>
+</section>
+<script type="module" src="bench.js"></script>
+</body>
+</html>
