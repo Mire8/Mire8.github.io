@@ -131,7 +131,11 @@ class Wire {
     ctx.save(); ctx.translate(0, 7); this.path(); ctx.strokeStyle = 'rgba(20,8,2,.22)'; ctx.lineWidth = 10; ctx.stroke(); ctx.restore();
     this.path(); ctx.strokeStyle = '#24130b'; ctx.lineWidth = 12; ctx.stroke();
     this.path(); ctx.strokeStyle = this.colour; ctx.lineWidth = 9; ctx.stroke();
-    this.path(); ctx.strokeStyle = this.tracer; ctx.lineWidth = 2.2; ctx.stroke();
+    // Cloth cable: two dashed passes cross like a braid, then one thin line of light along the top.
+    ctx.save(); ctx.lineCap = 'butt';
+    ctx.strokeStyle = this.tracer; ctx.lineWidth = 9; ctx.setLineDash([1.5, 4.5]); ctx.stroke();
+    ctx.lineWidth = 3.4; ctx.setLineDash([3, 3]); ctx.lineDashOffset = 2.2; ctx.stroke();
+    ctx.setLineDash([]); ctx.translate(-1.3, -2.6); this.path(); ctx.strokeStyle = 'rgba(255,255,255,.42)'; ctx.lineWidth = 1.3; ctx.stroke(); ctx.restore();
     for (const u of this.pulses) {
       const f = u.t * (N - 1), i = Math.min(N - 2, f | 0), k = f - i;
       const x = p[i].x + (p[i + 1].x - p[i].x) * k, y = p[i].y + (p[i + 1].y - p[i].y) * k;
@@ -144,16 +148,26 @@ class Wire {
     const ang = this.plugged && !this.drag ? (this.vertical ? Math.PI / 2 : 0) : Math.atan2(e.y - c.y, e.x - c.x);
     if (!this.plugged) socket(this.b.x, this.b.y, this.vertical, this.colour, true);
     ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(ang);
-    if (!this.plugged) { ctx.fillStyle = '#d9c9a8'; for (const y of [-6, 4]) ctx.fillRect(2, y, 11, 3); }
-    ctx.fillStyle = '#24130b'; round(-29, -13, 32, 26, 5); ctx.fillStyle = this.colour; round(-26, -10, 26, 20, 3);
-    ctx.fillStyle = 'rgba(36,19,11,.55)'; for (const x of [-21, -15, -9]) ctx.fillRect(x, -7, 2.4, 14);
+    if (!this.plugged) for (const y of [-6, 4]) { ctx.fillStyle = '#c79a4b'; ctx.fillRect(2, y, 11, 3); ctx.fillStyle = '#f7e3b4'; ctx.fillRect(2, y, 10, 1); }
+    ctx.fillStyle = '#24130b'; round(-29, -13, 32, 26, 5); round(-35, -7, 9, 14, 3); ctx.fillStyle = this.colour; round(-26, -10, 26, 20, 3); round(-33, -5, 6, 10, 2);
+    ctx.fillStyle = 'rgba(36,19,11,.2)'; round(-26, 4, 26, 6, 3); ctx.fillStyle = 'rgba(255,255,255,.5)'; round(-24, -8.6, 22, 1.8, 1);
+    for (const x of [-22, -17, -12]) { ctx.fillStyle = 'rgba(36,19,11,.6)'; ctx.fillRect(x, -5.5, 2, 11); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(x + 2, -5.5, .9, 11); }
+    screw(-5, 0, 2.7, .6);
     ctx.restore();
   }
 }
 function round(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+function screw(x, y, r, turn) {
+  ctx.fillStyle = '#7c6a5e'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.fillStyle = '#d8cbc1'; ctx.beginPath(); ctx.arc(x - r * .12, y - r * .15, r * .78, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#3b2a20'; ctx.lineWidth = r * .32; ctx.lineCap = 'butt'; const c = Math.cos(turn) * r * .75, s = Math.sin(turn) * r * .75; ctx.beginPath(); ctx.moveTo(x - c, y - s); ctx.lineTo(x + c, y + s); ctx.stroke();
+}
 function socket(x, y, vertical, colour, empty) {
   ctx.save(); ctx.translate(x, y); if (vertical) ctx.rotate(Math.PI / 2);
-  ctx.fillStyle = '#24130b'; round(empty ? -4 : -10, -15, empty ? 16 : 18, 30, 4);
+  const l = empty ? -4 : -10, w = empty ? 16 : 18;
+  ctx.fillStyle = '#24130b'; round(l, -19, w, 38, 4); ctx.fillStyle = '#4a3a31'; round(l + 1.5, -17.5, w - 3, 35, 3); ctx.fillStyle = 'rgba(255,255,255,.22)'; round(l + 2.5, -16.8, w - 5, 1.2, .6);
+  screw(l + w / 2, -13, 2.4, .9); screw(l + w / 2, 13, 2.4, 2.3);
+  ctx.fillStyle = '#120904'; round(l + 3, -8.5, w - 6, 17, 2);
+  if (empty) for (const y of [-6, 3]) { ctx.fillStyle = '#c79a4b'; ctx.fillRect(l + 5, y, w - 10, 3); }
   if (empty) { ctx.strokeStyle = colour; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(-1, 0, 24, 0, 7); ctx.setLineDash([5, 6]); ctx.stroke(); }
   ctx.restore();
 }
