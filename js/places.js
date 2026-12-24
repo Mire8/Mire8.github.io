@@ -21,4 +21,4 @@ export const PLACES = [
 export const WORK = PLACES.slice(0, 8);
 
 // What the address after # on the first page means.
-export const VIEWS = { home: 'hero', work: 'spiral', slider: 'slider', grid: 'grid', list: 'list' };
+export const VIEWS = { home: 'hero', work: 'spiral', slider: 'slider' };

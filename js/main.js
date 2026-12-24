@@ -77,6 +77,7 @@ function parse(url) {
   if (seg) return null;
   const [, id, sheet] = /^([a-z]+)(?:-(\w+))?$/.exec(hash) || [];
   if (IDS.has(id)) return { id, old: true, url: `${ROOT}${id}/${sheet ? `#${sheet}` : ''}` };
+  if (hash === 'grid' || hash === 'list') return { view: 'work', old: true, url: `${ROOT}#work` }; // two views the site used to have
   return { view: VIEWS[hash] ? hash : 'home', url: u.href };
 }
 
@@ -154,11 +155,16 @@ async function route(to, how = {}) {
   finally { free(); }
 }
 const back = () => go(`${ROOT}#${lastView}`);
+// The scene may still be loading, so this tries again until there is something to land on.
+function skipTo(link, left = 40) {
+  const to = stage.gl ? $('#now-open') : $('#rows a'); to.focus();
+  if (left && [link, body].includes(document.activeElement)) setTimeout(() => skipTo(link, left - 1), 250);
+}
 $('#close').addEventListener('click', back);
 addEventListener('popstate', () => { const to = parse(location.href); if (!to) return; tidy(to); if (to.view && !stage) location.reload(); else route(to); });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'); if (!a || a.target || a.hasAttribute('download') || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  if (a.matches('.skip')) { e.preventDefault(); if (stage) { go(`${ROOT}#list`); setTimeout(() => $('#rows a').focus(), 600); } else $('.page').focus(); return; }
+  if (a.matches('.skip')) { e.preventDefault(); if (stage) { go(`${ROOT}#work`); setTimeout(() => skipTo(a), 600); } else $('.page').focus(); return; }
   if (!parse(a.href)) return; e.preventDefault(); if ($('#menu').open) closeMenu();
   go(a.href, { pic: a.matches('.next') ? $('img', a) : null, about: a.dataset.about });
 });
@@ -181,7 +187,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-to^=
 
 // ---------- menu, which is also the search ----------
 const menu = $('#menu'), find = $('#find'), links = $('#links'), plain = [...links.children];
-const FINDS = [...PLACES.map(p => [p.name, `${ROOT}${p.id}/`, p.words]), ['CV for Flutter jobs', `${ROOT}cv/#flutter`, 'resume print pdf'], ['CV for Odoo jobs', `${ROOT}cv/#odoo`, 'resume print pdf'], ['Spiral', `${ROOT}#work`, 'work'], ['Slider', `${ROOT}#slider`, 'work'], ['Grid', `${ROOT}#grid`, 'work'], ['List', `${ROOT}#list`, 'all work archive'], ['GitHub', 'https://github.com/Mire8', 'code'], ['LinkedIn', 'https://www.linkedin.com/in/mihretabm', ''], ['Odoo profile', 'https://www.odoo.com/profile/user/9392843', 'certificate']];
+const FINDS = [...PLACES.map(p => [p.name, `${ROOT}${p.id}/`, p.words]), ['CV for Flutter jobs', `${ROOT}cv/#flutter`, 'resume print pdf'], ['CV for Odoo jobs', `${ROOT}cv/#odoo`, 'resume print pdf'], ['Spiral', `${ROOT}#work`, 'work'], ['Slider', `${ROOT}#slider`, 'work'], ['GitHub', 'https://github.com/Mire8', 'code'], ['LinkedIn', 'https://www.linkedin.com/in/mihretabm', ''], ['Odoo profile', 'https://www.odoo.com/profile/user/9392843', 'certificate']];
 let sel = 0;
 function search() {
   const q = find.value.trim().toLowerCase(); links.classList.toggle('found', !!q); $('#none').hidden = true; if (!q) { links.replaceChildren(...plain); return; }

@@ -95,7 +95,8 @@ body:not([data-view=spiral],[data-view=slider]) .side.back,.paged .side.back,.lo
 .paged footer.bar{opacity:0;visibility:hidden}
 .paged header.bar{background:var(--bg)}.paged #stage{opacity:0;transition-duration:.2s}
 
-/* first screen and the browsing views */
+/* first screen and the browsing views. The list only shows up where the 3D can't run. */
+.no-gl .views{display:none}
 #stage{position:fixed;inset:0;pointer-events:none;transition:opacity .5s}
 #stage>section{transition:opacity .45s,translate .7s var(--out),visibility 0s}
 .hero,.now{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--bar) + .75rem + env(safe-area-inset-bottom,0px))}
@@ -121,7 +122,7 @@ body[data-view=list] footer.bar,body[data-view=list] header.bar{background:var(-
 
 /* loading */
 .loader{position:fixed;inset:0;z-index:50;background:var(--bg);transition:opacity .6s}
-.loader canvas{position:absolute;inset:0;width:100%;height:100%}
+.loader div{position:absolute;inset:0;overflow:hidden}.loader canvas{position:absolute;top:0;will-change:transform}
 .loader p{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;justify-content:space-between}
 #pct{background:var(--bg);padding:.06em .12em 0 0}
 .loader i{order:2;width:clamp(7.5rem,16vw,14rem);aspect-ratio:3/2;border-radius:.625rem;background:url(../img/thumbs.webp) 0 0/400% 200%}
@@ -278,7 +279,7 @@ fieldset .btn:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3p
 .sheet{--u:1.6cqw;text-wrap:pretty;position:relative;aspect-ratio:210/297;overflow:hidden;background:#fff;color:#2a1a12;border-radius:.25rem;padding:6cqw 7cqw 4cqw 9.4cqw;font-size:var(--u);line-height:1.42}
 :root[data-theme=light] .sheet{outline:1px solid var(--line)}
 .band{position:absolute;left:3.4cqw;top:0;bottom:0;width:2.4cqw;background:url(../img/band.webp) 0 0/100% auto}
-.sheet a{text-decoration-color:#bfa595}.reach a{text-decoration:none}.reach a:hover{text-decoration:underline}
+.sheet a{text-decoration-color:#bfa595}.reach a{text-decoration:none}@media screen{.reach a{display:inline-block;padding-block:.2em;min-height:24px}}.reach a:hover{text-decoration:underline}
 .paper[data-cv=full] .sheet{--u:1.62cqw}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:2em}.top img{width:7.6em;height:auto;margin-top:.4em}
 .sheet .who{font-size:4.1em;line-height:1;letter-spacing:-.007em;font-weight:880;margin:0 0 0 -.03em;color:#452b1f}
@@ -319,7 +320,6 @@ fieldset .btn:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3p
  .bar nav{gap:.375rem}.name span+span{display:none}[data-view=hero]:not(.paged) .name span{opacity:1;translate:none}.paged .bar nav .to-cv{display:none}
  footer.bar .set{width:100%}footer.bar .set>*{flex:1;padding:0}
  .now{display:block}.now .acts{margin-top:.9rem}.side{width:2.75rem;height:4rem}.side .i{width:1.375rem;height:1.375rem}
- body[data-view=grid] .now{opacity:0;visibility:hidden}body[data-view=grid] .now .acts{pointer-events:none}
  .list a,.list .plain,.jobs summary{grid-template-columns:1fr auto}.list strong,.jobs summary b{grid-column:1/-1}
  .split,.me{grid-template-columns:minmax(0,1fr)}.cover{height:62vw;min-height:15.625rem}
  .certs{grid-template-columns:1fr}.face .big{font-size:52vw}
@@ -331,8 +331,7 @@ fieldset .btn:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3p
 }
 @media(max-width:480px){.post{width:5.3rem}.postmark{width:9.6rem;inset-inline-start:-5.8rem;top:2.2rem}.letter #f-name{width:calc(100% - 8.2rem)}.letter #f-mail{width:100%}}
 @media(max-width:350px){.btn{padding:0 1.15rem}.hero p{font-size:1.2rem}.bar nav .to-cv,.paged .bar #theme{display:none}}
-@media(max-aspect-ratio:95/100){body[data-view=grid] .now{opacity:0;visibility:hidden}body[data-view=grid] .now .acts{pointer-events:none}}
-@media(max-height:520px) and (min-width:560px){:root{--bar:3.25rem}.btn,.btn.small{min-height:2.5rem}.btn.round{width:2.5rem}.set>*{min-height:2.1rem}.hero,.now{bottom:var(--bar)}.hero{display:flex;justify-content:space-between;align-items:center;gap:1rem}.hero p{margin:0;font-size:var(--m)}.where{display:none}.now{display:flex;align-items:flex-end}.now .acts{margin:0}footer.bar .set{width:auto}footer.bar .set>*{flex:none;padding:0 1rem}.side{top:42%;width:2.75rem;height:3.5rem}body[data-view=grid] .now{opacity:0;visibility:hidden}body[data-view=grid] .now .acts{pointer-events:none}}
+@media(max-height:520px) and (min-width:560px){:root{--bar:3.25rem}.btn,.btn.small{min-height:2.5rem}.btn.round{width:2.5rem}.set>*{min-height:2.1rem}.hero,.now{bottom:var(--bar)}.hero{display:flex;justify-content:space-between;align-items:center;gap:1rem}.hero p{margin:0;font-size:var(--m)}.where{display:none}.now{display:flex;align-items:flex-end}.now .acts{margin:0}footer.bar .set{width:auto}footer.bar .set>*{flex:none;padding:0 1rem}.side{top:42%;width:2.75rem;height:3.5rem}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}.words span:not(.in){opacity:1;filter:none}}
 
 @media screen and (max-width:1180px){.desk{grid-template-columns:minmax(0,1fr)}.tools{position:static;grid-template-columns:1fr auto;gap:2rem}}

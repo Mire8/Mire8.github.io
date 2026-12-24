@@ -177,7 +177,7 @@ export function createScene(canvas, on) {
   // ---------- state ----------
   let W = 1, H = 1, asp = 1, wide = 1, phone = false, name = null, nowTop = 0, quality = 1, dirty = true, running = false, last = 0, t = 0;
   let pos = 0, goal = 0, vel = 0, drift = 0, view = 'hero', open = null, openTo = 0, openNow = 0, coverTop = 64, coverH = .72, lastInput = 0, active = -1;
-  const weight = { hero: 1, spiral: 0, slider: 0, grid: 0 };
+  const weight = { hero: 1, spiral: 0, slider: 0 };
   const vOff = new Float32Array(COLS); let unweave = 0;
   const ptr = { x: 0, y: 0, sx: 0, sy: 0, inside: false };
 
@@ -201,12 +201,6 @@ export function createScene(canvas, on) {
       const bend = clamp(vel * .16, -.6, .6);
       out[0] = x; out[1] = v * ch * (1 + Math.cos(w) * .05) + Math.sin(w + t * .5) * .07 * (calm ? 0 : 1) + bend * Math.sin(x * .7) * .5 + (phone ? TALL * .06 : TALL * .045);
       out[2] = Math.cos(w) * (phone ? .5 : .95) - .75 - Math.abs(bend) * Math.cos(v * 3) * .6;
-    },
-    grid(d, u, v, i) {
-      const { rows, top, bot, g, cw } = cells, ch = cw / 1.5, n = i % P;
-      const x = (n % cells.cols - (cells.cols - 1) / 2) * (cw + g) + u * cw, y = ((rows - 1) / 2 - Math.floor(n / cells.cols)) * (ch + g) + v * ch + TALL * (bot - top) / 2;
-      const dx = x - ptr.sx * wide / 2, dy = y - ptr.sy * TALL / 2;
-      out[0] = x; out[1] = y; out[2] = -.02 + Math.exp(-(dx * dx + dy * dy) * .5) * .38 - (i >= P ? .05 : 0) - .38;
     }
   };
   const potSpot = { x: 0, y: 0, size: .158, ribbon: 0, room: 9 };
@@ -216,14 +210,6 @@ export function createScene(canvas, on) {
     // On tall screens the row of cards sits between the name and the text, and gets smaller before it touches the text.
     const upper = second - s * .3, room = foot - rem - upper; potSpot.room = room * 1.24 * TALL / H * .72;
     potSpot.ribbon = (H / 2 - (phone ? Math.min(second + s * 1.15, upper + room * .5) : (first + second - s * .73) / 2 + s * .1)) * 1.24 * TALL / H;
-  }
-  // The grid picks the number of columns that gives the biggest pictures.
-  let cells = { cols: 4, rows: 2, top: 0, bot: 0, g: .1, cw: 1 };
-  function placeGrid() {
-    const bare = phone || H < 520, top = (name.head + name.rem * .6) / H, foot = document.querySelector('footer.bar').offsetHeight, bot = (bare ? foot + name.rem * .3 : H - nowTop + name.rem * 1.1) / H;
-    const hh = TALL * (1 - top - bot), ww = wide * (1 - 2 * name.pad / W), g = Math.min(ww, hh) * .028; cells = { cw: 0 };
-    for (const cols of [1, 2, 4]) { const rows = P / cols, cw = Math.min((ww - g * (cols - 1)) / cols, (hh - g * (rows - 1)) / rows * 1.5); if (cw > cells.cw) cells = { cols, rows, top, bot, g, cw }; }
-    cells.cw *= (CAM + .38) / CAM;
   }
   const Z = 4.2;
   function flatOpen(u, v) {
@@ -248,7 +234,7 @@ export function createScene(canvas, on) {
       const region = W / (coverH * H), e = mine ? openE : 0, cx = region > 1.5 ? 1 : region / 1.5, cy = region > 1.5 ? 1.5 / region : 1;
       c.u.crop.value.set(1 + (cx - 1) * e, 1 + (cy - 1) * e); c.u.aspect.value = 1.5 + (region - 1.5) * e; c.u.radius.value = .035 * (1 - e);
       c.u.fade.value = mine ? 0 : openE; c.u.lift.value = c.over * .06; c.u.haze.value = .78 - .4 * weight.hero;
-      c.mesh.visible = !(weight.grid > .97 && c.i >= P && !mine) && (openNow < 1 || mine);
+      c.mesh.visible = openNow < 1 || mine;
     }
     const s = weight.spiral, h = weight.hero, k = TALL, stand = potSpot;
     pot.visible = (s > .01 || h > .01) && openNow < .98;
@@ -282,7 +268,7 @@ export function createScene(canvas, on) {
 
   // ---------- loop ----------
   let slow = 0, frames = 0, spent = 0, before = '', rest = 0;
-  const still = () => ((view === 'hero' || view === 'slider') && !calm) || open !== null ? performance.now() : [pos, unweave, ptr.sx * Math.max(weight.grid, weight.hero), ptr.sy * Math.max(weight.grid, weight.hero), ...Object.values(weight), ...cards.map(c => c.over)].map(n => n.toFixed(4)).join();
+  const still = () => ((view === 'hero' || view === 'slider') && !calm) || open !== null ? performance.now() : [pos, unweave, ptr.sx * weight.hero, ptr.sy * weight.hero, ...Object.values(weight), ...cards.map(c => c.over)].map(n => n.toFixed(4)).join();
   function frame(now) {
     if (!running) return;
     const ms = Math.min(now - last, 150); last = now;
@@ -290,7 +276,7 @@ export function createScene(canvas, on) {
     if (ms > 0) { spent += ms; if (++frames === 45) { const avg = spent / 45; if (avg > 24 && quality > .55) { if (++slow > 1) { quality *= .82; slow = 0; resize(); } } else slow = 0; frames = spent = 0; } }
     // Small fixed bites, so the threads stay calm and everything takes the same time on slow and fast screens.
     for (let left = ms / 1000; left > 0; left -= 1 / 40) step(Math.min(left, 1 / 40));
-    // In the spiral and the grid nothing moves until someone does something, so nothing is drawn either.
+    // In the spiral nothing moves until someone does something, so nothing is drawn either.
     const at = still(); if (at !== before || rest < 3) { rest = at === before ? rest + 1 : 0; before = at; draw(); }
     requestAnimationFrame(frame);
   }
@@ -317,7 +303,7 @@ export function createScene(canvas, on) {
     const dpr = Math.min(devicePixelRatio || 1, W < 761 ? 2 : 1.75) * quality;
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); target.setSize(Math.round(W * dpr), Math.round(H * dpr));
     camera.aspect = asp; camera.updateProjectionMatrix();
-    name = drawName(nameC, W, H, dpr); placePot(); placeGrid(); quadU.soft.value = Math.log2(H * dpr * .055); nameT.dispose(); nameT.needsUpdate = true;
+    name = drawName(nameC, W, H, dpr); placePot(); quadU.soft.value = Math.log2(H * dpr * .055); nameT.dispose(); nameT.needsUpdate = true;
   }
 
   // ---------- picking ----------
@@ -358,11 +344,22 @@ export function createScene(canvas, on) {
     open(p, top, height, at, done) {
       let best = null; const c0 = at ? hit(at[0], at[1]) : null;
       if (c0 && c0.i % P === p) best = c0; else for (const c of cards) if (c.i % P === p && (!best || Math.abs(c.d) < Math.abs(best.d))) best = c;
-      open = best.i; coverTop = top; coverH = height / H; openTo = 1; opened = done; hot = -1; if (weight.grid < .5) goal = pos + best.d;
+      open = best.i; coverTop = top; coverH = height / H; openTo = 1; opened = done; hot = -1; goal = pos + best.d;
     },
     close(p, top, height) {
       let best = null; for (const c of cards) { const d = mod(c.i - goal + N / 2, N) - N / 2; if (c.i % P === p && (!best || Math.abs(d) < Math.abs(best.k))) best = Object.assign(c, { k: d }); }
       goal = pos = Math.round(goal + best.k); open = best.i; openNow = 1; openTo = 0; coverTop = top; coverH = height / H; step(0); draw();
+    },
+    // Everything slow happens here, in small pieces and behind the loading screen: the shaders are built next to the page
+    // where the browser can do that, and the pictures go to the graphics chip one at a time.
+    async prepare(...colors) {
+      running = true; api.theme(...colors); running = false; step(0); // colors only, no drawing yet
+      const breath = () => new Promise(ok => setTimeout(ok, 8));
+      renderer.setRenderTarget(target); const parts = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null);
+      await breath(); await Promise.all([parts, renderer.compileAsync(post, flat)]);
+      const maps = new Set(textures); pot.traverse(m => ['map', 'bumpMap', 'roughnessMap'].forEach(k => m.material?.[k] && maps.add(m.material[k])));
+      for (const map of maps) { renderer.initTexture(map); await breath(); }
+      draw(); await breath();
     },
     reset() { open = null; openNow = openTo = 0; },
     still(dt = 0, n = 1) { while (n--) step(dt); draw(); }, info: () => ({ quality, calls: renderer.info.render.calls, weight: { ...weight }, pos, goal, active, open, openNow })
