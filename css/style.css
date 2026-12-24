@@ -318,7 +318,7 @@ fieldset .btn:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3p
 @media(hover:hover){#links:hover a:not(:hover){opacity:.45}#links a:hover{translate:.18em 0}}
 .menu-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.9rem 1.5rem;font-weight:500}
 .no-gl #gl,.no-gl footer.bar .set{display:none}
-.still{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.still-pot{position:fixed;max-width:none;translate:-50% -50%;pointer-events:none}
+.still{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.still-pot:not([style]){visibility:hidden}.still-pot{position:fixed;width:auto;max-width:none;translate:-50% -50%;pointer-events:none}
 [data-wait] main{visibility:hidden;animation:shown 0s 2.5s forwards}@keyframes shown{to{visibility:visible}}
 
 @media(max-width:760px){

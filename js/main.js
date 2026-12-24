@@ -91,9 +91,14 @@ function fetchPage(id) {
   if (!files.has(id)) files.set(id, fetch(`${ROOT}${id}/index.html`).then(r => { if (!r.ok) throw new Error(`No ${id}`); return r.text(); }).catch(err => { files.delete(id); throw err; }));
   return files.get(id);
 }
+// The front page only carries its own styles. The rest comes with the first page somebody opens, without the fonts, which are there already.
+let styles = $('link[rel=stylesheet]') && Promise.resolve();
+const dress = () => styles ||= fetch(`${ROOT}css/style.css`).then(r => { if (!r.ok) throw new Error('No styles'); return r.text(); }).then(css => {
+  const s = document.createElement('style'); s.textContent = css.replace(/@font-face\{[^}]*\}/g, '').replaceAll('../', ROOT); document.head.append(s);
+}).catch(err => { styles = null; throw err; });
 async function bring(id) {
   const here = $(`#p-${id}`); if (here) return here;
-  const html = await fetchPage(id), el = document.adoptNode($('.page', new DOMParser().parseFromString(html, 'text/html')));
+  const [html] = await Promise.all([fetchPage(id), dress()]), el = document.adoptNode($('.page', new DOMParser().parseFromString(html, 'text/html')));
   absolute(el, `${ROOT}${id}/`); el.hidden = true; pages.append(el); learn(el); words(el); tick(); ahead(); frame(el); extra(id);
   const cover = $('.cover', el), w = WORK.find(x => x.id === id); if (cover && w) cover.style.background = `url("${w.thumb}") ${w.at} / cover`; // loaded already, so a slow connection never shows an empty cover
   return el;
