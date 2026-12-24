@@ -1,4 +1,4 @@
-import { $, $$, addis, tween } from '../kit.js';
+import { $, $$, addis, calm, tween } from '../kit.js';
 import { t, onLang } from '../lang.js';
 
 // The demo phone: hold the fingerprint to unlock it, then move some money around.
@@ -17,3 +17,11 @@ $$('.ph-acts button').forEach(b => b.addEventListener('click', () => {
 }));
 lock(true);
 onLang(() => { lock(phone.classList.contains('locked')); $$('#ph-list [data-tx]').forEach(li => { $('span', li).textContent = $(`.ph-acts [data-tx="${li.dataset.tx}"]`).dataset.label; }); });
+
+// The frame around the portrait weaves itself once, side after side, when it comes into view.
+const starts = ['0 0,0 0,var(--w) 100%,var(--w) 100%', '0 var(--w),100% 0,100% 0,0 var(--w)',
+  'calc(100% - var(--w)) 0,calc(100% - var(--w)) 0,100% 100%,100% 100%', '0 100%,100% calc(100% - var(--w)),100% calc(100% - var(--w)),0 100%'];
+if (!calm) new IntersectionObserver((seen, watch) => {
+  if (!seen.some(e => e.isIntersecting)) return; watch.disconnect();
+  $$('.frame i').forEach((side, k) => side.animate({ clipPath: [`polygon(${starts[k]})`, getComputedStyle(side).clipPath] }, { duration: 520, delay: 250 + k * 480, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'backwards' }));
+}, { threshold: .2 }).observe($('.frame'));
