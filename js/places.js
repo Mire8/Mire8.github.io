@@ -6,6 +6,7 @@ export const PLACES = [
   { id: 'tarik', name: 'Tarik', title: 'Tarik, a streaming app in Flutter, Mihretab Melak', line: 'Streaming app for Twinkle PLC, 2025', words: 'Streaming app for Twinkle PLC, 2025', img: 'tarik', at: '50% 38%' },
   { id: 'odoo', name: 'Odoo 18 for Ethiopia', title: 'Odoo 18 for Ethiopia: VAT, withholding, invoices, Mihretab Melak', line: 'Tax rules and invoices for Twinkle PLC', words: 'Tax rules and invoices for Twinkle PLC', img: 'odoo', at: '46% 0%' },
   { id: 'certificates', name: 'Odoo certificates', title: 'Odoo 18 and 19 functional certificates, Mihretab Melak', line: 'Versions 18 and 19', words: 'Versions 18 and 19', img: 'cert', at: '24% 0%' },
+  { id: 'medb', name: 'medb', title: 'medb, a betting site design for Ethiopia, Mihretab Melak', line: 'Betting site, my own idea', words: 'Betting site, my own idea sports casino react web', img: 'medb', at: '46% 40%' },
   { id: 'gebeya', name: 'Gebeya', title: 'Gebeya, a shop app for Addis Ababa, Mihretab Melak', line: 'Shop app, my own idea', words: 'Shop app, my own idea', img: 'gebeya', at: '66% 46%' },
   { id: 'fetan', name: 'Fetan', title: 'Fetan, a food delivery app, Mihretab Melak', line: 'Food delivery, my own idea', words: 'Food delivery, my own idea', img: 'fetan', at: '62% 66%' },
   { id: 'tikete', name: 'Tikete', title: 'Tikete, an event ticket app, Mihretab Melak', line: 'Event tickets, my own idea', words: 'Event tickets, my own idea', img: 'tikete', at: '46% 4%' },
@@ -15,10 +16,10 @@ export const PLACES = [
   { id: 'questions', name: 'Questions', title: 'Questions about price, versions and time zones, Mihretab Melak', line: 'Price, versions and time zones', words: 'faq price', img: 'next-questions', at: '' },
   { id: 'contact', name: 'Contact', title: 'Contact Mihretab Melak, Flutter and Odoo developer in Addis Ababa', line: 'Email, WhatsApp, Telegram or a call', words: 'email phone whatsapp telegram qr', img: 'next-contact', at: '' },
   { id: 'cv', name: 'My CV', title: 'CV, Mihretab Melak, Flutter and Odoo developer in Addis Ababa', line: 'Three versions, ready to print', words: 'resume print pdf', img: 'next-cv', at: '' }
-].map((p, i) => ({ ...p, pic: `${ROOT}img/${p.img}.webp`, thumb: `${ROOT}img/${p.img}${i < 8 ? '-small' : ''}.webp`, focus: p.at.split(' ').map(n => parseFloat(n) / 100) }));
+].map((p, i) => ({ ...p, pic: `${ROOT}img/${p.img}.webp`, thumb: `${ROOT}img/${p.img}${i < 9 ? '-small' : ''}.webp`, focus: p.at.split(' ').map(n => parseFloat(n) / 100) }));
 
-// The first eight are projects.
-export const WORK = PLACES.slice(0, 8);
+// The first nine are projects.
+export const WORK = PLACES.slice(0, 9);
 
 // What the address after # on the first page means.
 export const VIEWS = { home: 'hero', work: 'spiral', slider: 'slider' };

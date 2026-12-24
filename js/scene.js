@@ -39,10 +39,10 @@ export function createScene(canvas, on) {
       gl_FragColor=vec4(c,1.-smoothstep(-w,w*.4,d));
     }`;
   const sharp = t => { t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t; };
-  // Every cover starts as a tile from the thumbnail sheet, four across and two down.
+  // Every cover starts as a tile from the thumbnail sheet, three across and three down.
   const textures = on.focus.map((_, i) => {
-    const c = document.createElement('canvas'), w = on.sheet.naturalWidth / 4, h = on.sheet.naturalHeight / 2; c.width = w; c.height = h;
-    c.getContext('2d').drawImage(on.sheet, i % 4 * w, Math.floor(i / 4) * h, w, h, 0, 0, w, h); return sharp(new CanvasTexture(c));
+    const c = document.createElement('canvas'), w = on.sheet.naturalWidth / 3, h = on.sheet.naturalHeight / 3; c.width = w; c.height = h;
+    c.getContext('2d').drawImage(on.sheet, i % 3 * w, Math.floor(i / 3) * h, w, h, 0, 0, w, h); return sharp(new CanvasTexture(c));
   });
   const index = [], uvs = [];
   for (let y = 0; y <= SY; y++) for (let x = 0; x <= SX; x++) {

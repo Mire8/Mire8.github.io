@@ -1,6 +1,6 @@
 import { $, $$, calm, wait, root, body, ROOT, keep, addis } from './kit.js';
 import { LANGS, lang, t, onLang, setLang, firstLang, learn } from './lang.js';
-import { PLACES, WORK, VIEWS } from './places.js';
+import { PLACES, WORK, VIEWS } from './places.js?v=3';
 
 // Every page is its own file. Moving around fetches the next one and swaps it in, so the address in the bar
 // always opens the same page again. Links are made absolute first, because the address changes underneath them.
@@ -84,7 +84,7 @@ function parse(url) {
 const tidy = to => { if (to.old) try { history.replaceState(null, '', to.url); } catch { /* some embedded windows block this */ } };
 
 // Working models and forms only load on their own page.
-const EXTRA = ['payments', 'odoo', 'certificates', 'profile', 'contact', 'cv'];
+const EXTRA = ['payments', 'odoo', 'certificates', 'medb', 'profile', 'contact', 'cv'];
 const extra = id => { if (EXTRA.includes(id)) import(`./pages/${id}.js`).catch(err => console.warn('That part did not load.', err)); };
 const files = new Map();
 function fetchPage(id) {
@@ -225,7 +225,7 @@ if (page) { const el = $('.page'); words(el); reveal(el); frame(el); extra(page)
 else {
   const to = parse(location.href); tidy(to);
   const first = to.id ? bring(to.id).catch(() => null) : null;
-  stage = await (await import('./home.js')).open({ go, view: to.view, page: to.id });
+  stage = await (await import('./home.js?v=3')).open({ go, view: to.view, page: to.id });
   paint(root.dataset.theme);
   if (first) { const el = await first; if (el) show(el); else location.assign(to.url); }
   stage.ready();
