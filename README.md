@@ -1,6 +1,6 @@
-# mihretab-melak
+# mire8.github.io
 
-My personal website, live at https://mire8.github.io/mihretab-melak/. Plain HTML, CSS and JavaScript with three.js for the 3D parts. There is no build step.
+My personal website, live at https://mire8.github.io/. Plain HTML, CSS and JavaScript with three.js for the 3D parts. There is no build step.
 
 ## Run it
 
@@ -18,6 +18,7 @@ Then open http://localhost:8000.
 - `js/scene.js` draws the project cards, the coffee pot and the threads.
 - `js/name.js` draws the name for both the loading screen and the 3D scene.
 - `bench/` is the payment model on the M-Pesa and Chapa page.
+- `old/` is the website I had before this one. It is still here because it is one of the projects on the new site. The branch `old-website` keeps it exactly as it was.
 - `mihretab-melak-cv*.pdf` are the three CVs. After changing the CV text in `index.html`, open the page at `#cv`, `#cv-flutter` or `#cv-odoo`, press Print it, save as PDF and replace the file.
 
 The Chinese font only holds the characters used in `lang/zh.json`. New characters fall back to the visitor's own font until it is cut again.
