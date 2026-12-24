@@ -125,7 +125,7 @@ body[data-view=list] footer.bar,body[data-view=list] header.bar{background:var(-
 .loader div{position:absolute;inset:0;overflow:hidden}.loader canvas{position:absolute;top:0;will-change:transform}
 .loader p{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:flex;align-items:flex-end;justify-content:space-between}
 #pct{background:var(--bg);padding:.06em .12em 0 0}
-.loader i{order:2;width:clamp(7.5rem,16vw,14rem);aspect-ratio:3/2;border-radius:.625rem;background:url(../img/thumbs.webp) 0 0/400% 200%}
+.loader i{order:2;width:clamp(7.5rem,16vw,14rem);aspect-ratio:3/2;border-radius:.625rem;background:url(../img/covers.webp) 0 0/300% 300%}
 .loader.done{opacity:0;pointer-events:none}
 .curtain{position:fixed;inset:0;z-index:40;display:flex;pointer-events:none;visibility:hidden}
 .curtain.on{visibility:visible}
@@ -146,6 +146,12 @@ body[data-view=list] footer.bar,body[data-view=list] header.bar{background:var(-
 dt{color:var(--soft)}.facts dd{font-weight:500;line-height:1.4}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3.4vw,3.5rem);max-width:70rem;margin:0 auto calc(var(--gap) + 3.5vw)!important;padding-inline:var(--pad)}
 .shots img{display:block;width:100%;height:auto;border-radius:14% / 6.3%}.shots img:nth-child(2){translate:0 clamp(1rem,3.5vw,3.5rem)}
+/* medb: the demo starts when you ask for it, then the bigger screens and the logo in its own colors */
+.demo{scroll-margin-top:var(--bar);position:relative;margin:0 0 var(--gap)!important;padding:clamp(1rem,3.4vw,3.5rem) var(--pad);background:#231a61;color:#fff;display:grid;justify-items:center;gap:1.5rem}
+.demo>img,.demo iframe{display:block;width:100%;max-width:80rem;height:auto;border:0;border-radius:.75rem;background:#120b3a}.demo iframe{height:min(50rem,calc(100svh - var(--bar) - 2rem))}
+.demo .acts{justify-content:center}.demo .btn{background:#facc15;border-color:#facc15;color:#231a61}.demo .btn.line{background:transparent;border-color:#8f86cf;color:#fff}@media(hover:hover){.demo .btn:hover{background:#fff;border-color:#fff;color:#231a61}}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.25rem,3vw,3rem) clamp(1rem,2.4vw,2.5rem);margin-bottom:var(--gap)}.screens img{display:block;width:100%;height:auto;border-radius:.75rem}.screens figcaption{margin-top:.7rem}
+.mark{margin:0!important;background:#facc15;padding:clamp(2.5rem,7vw,7rem) var(--pad);display:grid;place-items:center}.mark img{display:block;width:min(44rem,100%);height:auto}
 .bench{display:block;border:0;width:100%;height:760px;margin:0 0 var(--gap)!important;background:#7d5642}
 /* how every page ends: a woven hem, the next page, and the ways to reach me */
 .end{margin:0!important;background:var(--bg);color:var(--ink)}
@@ -333,6 +339,7 @@ fieldset .btn:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3p
  .steps li{grid-template-columns:2.25rem 1fr;align-items:start;padding:1.25rem 0 1.5rem}.steps li>div{grid-template-columns:1fr}.steps img{grid-column:2;width:min(17rem,100%);margin-top:.75rem}
  .end::before{height:3.25rem}.next{grid-template:none/minmax(0,1fr)}.next strong{margin-top:.35rem}.next img,.next .go{grid-area:4/1}.next img{margin-top:1.25rem}.next .what{margin-top:.5rem;font-size:var(--m)}
  .end-row{flex-wrap:nowrap}.end-row .acts{flex-wrap:nowrap;gap:.45rem}
+ .screens{grid-template-columns:minmax(0,1fr)}
  .stack>div{grid-template-columns:1fr;gap:.1rem}
 }
 @media(max-width:480px){.post{width:5.3rem}.postmark{width:9.6rem;inset-inline-start:-5.8rem;top:2.2rem}.letter #f-name{width:calc(100% - 8.2rem)}.letter #f-mail{width:100%}}
