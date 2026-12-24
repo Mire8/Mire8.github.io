@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mire8.github.io/sitemap.xml
+Sitemap: https://mire8.github.io/mihretab-melak/sitemap.xml

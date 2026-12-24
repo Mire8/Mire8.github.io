@@ -1,13 +1,27 @@
-# Portfolio — Mihretab Melak
+# mihretab-melak
 
-Portfolio and printable CV for a Flutter and fintech engineer and Odoo 18/19 implementer based in Addis Ababa, Ethiopia.
+My personal website, live at https://mire8.github.io/mihretab-melak/. Plain HTML, CSS and JavaScript with three.js for the 3D parts. There is no build step.
 
-- Live portfolio: https://mire8.github.io/
-- Printable CV: https://mire8.github.io/cv.html
-- GitHub profile: https://github.com/Mire8
+## Run it
 
-## Focus
+```
+python3 -m http.server 8000
+```
 
-Flutter mobile apps, fintech and payment integrations, cloud infrastructure, and Odoo ERP localization for Ethiopian businesses.
+Then open http://localhost:8000.
 
-The site is a static portfolio. Client code is private; project summaries describe selected work and do not include proprietary source.
+## Where things are
+
+- `index.html` holds every page as real text. The address after `#` decides which one shows.
+- `js/main.js` handles loading, moving between pages, the menu, the phone demo and the contact form.
+- `js/lang.js` switches the language. The page is written in English, and each file in `lang/` pairs an English text with its translation. Anything missing there stays English.
+- `js/scene.js` draws the project cards, the coffee pot and the threads.
+- `js/name.js` draws the name for both the loading screen and the 3D scene.
+- `bench/` is the payment model on the M-Pesa and Chapa page.
+- `mihretab-melak-cv*.pdf` are the three CVs. After changing the CV text in `index.html`, open the page at `#cv`, `#cv-flutter` or `#cv-odoo`, press Print it, save as PDF and replace the file.
+
+The Chinese font only holds the characters used in `lang/zh.json`. New characters fall back to the visitor's own font until it is cut again.
+
+If a device can't run WebGL, the site shows the list of work instead.
+
+Fonts: Melak, cut from Mona Sans by GitHub and Degarism, and Noto Sans in Ethiopic, Arabic and Simplified Chinese. All are under the SIL Open Font License. three.js is under the MIT license.
