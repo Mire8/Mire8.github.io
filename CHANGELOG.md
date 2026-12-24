@@ -12,6 +12,7 @@ Every page has its own address now, such as `/tarik/` or `/odoo/`, with its own 
 - The front page loads less: its styles are in the page itself, the coffee pot comes first and in the size your screen needs
 - Spiral and slider are the two ways to browse. Grid and list are gone
 - A new photo of me on the profile page, the three CVs and the contact card, cropped and toned to fit each place
+- medb has its own page, with the ibex logo, screens and a demo that runs in the page
 - A woven frame around that photo. It weaves itself side by side when you reach it, and the photo drifts a little behind it as you scroll
 - The two small pictures inside the profile text are gone, so it reads as one sentence
 - Icons instead of words on the buttons in the header and at the end of each page

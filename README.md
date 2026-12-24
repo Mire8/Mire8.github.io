@@ -21,6 +21,7 @@ Then open http://localhost:8000.
 - `js/scene.js` draws the project cards, the coffee pot and the threads.
 - `js/name.js` draws the name for both the loading screen and the 3D scene.
 - `bench/` is the payment model on the M-Pesa and Chapa page.
+- `medb/app/` is the built demo of [medb](https://github.com/Mire8/medb), with sample data and no backend.
 - `mihretab-melak-cv*.pdf` are the three CVs. After changing the CV text in `cv/index.html`, open `/cv/`, `/cv/#flutter` or `/cv/#odoo`, press Print it, save as PDF and replace the file.
 
 The Chinese font only holds the characters used in `lang/zh.json`. New characters fall back to the visitor's own font until it is cut again.

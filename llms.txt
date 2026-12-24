@@ -8,6 +8,7 @@ Flutter and Odoo developer in Addis Ababa, Ethiopia. Looking for a Flutter or Od
 - Tarik, for Twinkle PLC, 2025. Streaming app in Flutter for series with episodes under ten minutes. CTO and developer.
 - Odoo 18 for Ethiopia, for Twinkle PLC, 2025 to 2026. Tax codes, invoicing, commercial rules and database migration.
 - Credit scoring app, for Tefer, 2022 to 2024. Senior Flutter developer.
+- medb, 2025. Betting site design for Ethiopia in React, TypeScript, Tailwind CSS and Supabase, with my own logo. A concept with sample data, no real bets or money.
 - Gebeya, Fetan and Tikete. App concepts of my own, not client work.
 
 ## Certificates
@@ -30,6 +31,7 @@ Flutter and Odoo developer in Addis Ababa, Ethiopia. Looking for a Flutter or Od
 - [Tarik](https://mire8.github.io/tarik/): the streaming app
 - [Odoo 18 for Ethiopia](https://mire8.github.io/odoo/): tax rules and invoices, with a till to try
 - [Odoo certificates](https://mire8.github.io/certificates/): versions 18 and 19
+- [medb](https://mire8.github.io/medb/): betting site design, with a demo to try
 - [Gebeya](https://mire8.github.io/gebeya/): shop app concept
 - [Fetan](https://mire8.github.io/fetan/): food delivery concept
 - [Tikete](https://mire8.github.io/tikete/): event ticket concept
