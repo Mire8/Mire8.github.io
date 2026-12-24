@@ -9,6 +9,7 @@ Every page has its own address now, such as `/tarik/` or `/odoo/`, with its own 
 - An Ethiopian clock on the contact page, because our day starts at sunrise
 - More detail on the coffee pot, the Odoo and payments pictures, the demo phone and the six steps on How I work
 - The first screen opens as a still picture and the 3D is built when you first move, tap or press a key. Before, the page froze while it was being built
+- The front page loads less: its styles are in the page itself, the coffee pot comes first and in the size your screen needs
 - Spiral and slider are the two ways to browse. Grid and list are gone
 - A new photo of me on the profile page, the three CVs and the contact card, cropped and toned to fit each place
 - A woven frame around that photo. It weaves itself side by side when you reach it, and the photo drifts a little behind it as you scroll
