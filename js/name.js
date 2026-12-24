@@ -33,6 +33,17 @@ export function drawName(canvas, w, h, scale, color = '#fff') {
   return { size: s, first, second, right: [pad + m[0].wide * s, pad + m[1].wide * s], head, foot, pad, rem };
 }
 
+// The pot never covers a letter. It takes the largest free spot: after the short second line, after both lines,
+// or on tall screens under the name.
+export function potRoom({ first, second, right, size: s, head, foot, pad, rem }, W, H) {
+  const end = H - document.querySelector('footer.bar').offsetHeight - rem * .3, edge = W - pad * .6, gap = s * .14, phone = W / H < .95;
+  const hero = document.querySelector('.hero'), acts = hero.querySelector('.acts'), low = x => hero.offsetLeft + acts.offsetLeft + acts.offsetWidth > x ? Math.min(end, foot + acts.offsetTop - rem * .5) : end;
+  const spots = [[right[1] + gap, edge, first + gap, low(right[1] + gap)], [right[0] + gap, edge, head, low(right[0] + gap)]]; if (phone) spots.push([pad, W - pad, second + gap, foot - rem * 1.5]);
+  let best = null;
+  for (const [x0, x1, y0, y1] of spots) { const size = Math.max(0, Math.min((y1 - y0) / 3, (x1 - x0) / 2.55, H * .2)); if (!best || size > best.size) best = { size, x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; }
+  return best;
+}
+
 // A fixed, uneven order so the threads never look like a sine wave.
 export const SLACK = Float32Array.from({ length: COLS }, (_, i) => {
   const r = Math.sin(i * 127.1 + 11.7) * 43758.5453, f = r - Math.floor(r);

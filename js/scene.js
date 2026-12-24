@@ -4,7 +4,7 @@ import {
   MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, DirectionalLight, PMREMGenerator, DataTexture, CanvasTexture, Texture,
   RedFormat, FloatType, LinearFilter, NearestFilter, LinearMipmapLinearFilter, SRGBColorSpace, NoToneMapping, DoubleSide, BackSide
 } from './vendor/three.min.js';
-import { COLS, SLACK, drawName } from './name.js';
+import { COLS, SLACK, drawName, potRoom } from './name.js';
 
 // The same woven picture that closes every page also goes around the coffee pot.
 const weave = new Image(); weave.src = new URL('../img/hem.webp', import.meta.url); await weave.decode().catch(() => {});
@@ -16,8 +16,8 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = t => t * t * (3 - 2 * t);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function createScene(canvas, images, on) {
-  const P = images.length, N = P * 2;
+export function createScene(canvas, on) {
+  const P = on.focus.length, N = P * 2;
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false });
   renderer.toneMapping = NoToneMapping;
   renderer.autoClear = false;
@@ -38,9 +38,11 @@ export function createScene(canvas, images, on) {
       c=mix(c,bg,fade)+lift;
       gl_FragColor=vec4(c,1.-smoothstep(-w,w*.4,d));
     }`;
-  const textures = images.map(img => {
-    const t = new Texture(img); t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter;
-    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t;
+  const sharp = t => { t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.needsUpdate = true; return t; };
+  // Every cover starts as a tile from the thumbnail sheet, four across and two down.
+  const textures = on.focus.map((_, i) => {
+    const c = document.createElement('canvas'), w = on.sheet.naturalWidth / 4, h = on.sheet.naturalHeight / 2; c.width = w; c.height = h;
+    c.getContext('2d').drawImage(on.sheet, i % 4 * w, Math.floor(i / 4) * h, w, h, 0, 0, w, h); return sharp(new CanvasTexture(c));
   });
   const index = [], uvs = [];
   for (let y = 0; y <= SY; y++) for (let x = 0; x <= SX; x++) {
@@ -87,25 +89,62 @@ export function createScene(canvas, images, on) {
   {
     const smooth = (pts, n) => new CatmullRomCurve3(pts.map(p => new Vector3(p[0], p[1], 0)), false, 'centripetal').getPoints(n).map(p => new Vector2(Math.max(p.x, .001), p.y));
     const body = smooth([[0, -1], [.4, -1], [.74, -.86], [.93, -.52], [.9, -.14], [.68, .16], [.4, .36], [.25, .56], [.2, .86], [.2, 1.2], [.24, 1.44], [.33, 1.6], [.3, 1.63], [.2, 1.5], [.15, 1.2]], 84);
-    pot.add(new Mesh(new LatheGeometry(body, 56), clay({ side: DoubleSide })));
+    // Surface: throwing rings, a little grit, and lines cut by hand around the shoulder and the neck.
+    // The canvas runs from the foot (bottom) to the lip (top), `at` finds the row for a height on the pot.
+    const W = 1536, H = 768, sheet = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d', { willReadFrequently: true }); };
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const at = h => { let i = 0; while (i < 58 && body[i].y < h) i++; return H - i / (body.length - 1) * H; };
+    const cut = sheet(), glaze = sheet(), tone = sheet();
+    cut.fillStyle = '#808080'; cut.fillRect(0, 0, W, H); glaze.fillStyle = '#8c8c8c'; glaze.fillRect(0, 0, W, H); tone.fillStyle = '#1c100b'; tone.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 2) { const v = 128 + Math.sin(y * .55) * 7 + Math.sin(y * .21 + 1) * 6 + (rnd() - .5) * 12; cut.fillStyle = `rgb(${v},${v},${v})`; cut.fillRect(0, y, W, 2); }
+    for (let i = 0; i < 5200; i++) { const x = rnd() * W, y = rnd() * H, r = .5 + rnd() * 1.1, v = rnd() < .6 ? 88 : 168; cut.fillStyle = `rgba(${v},${v},${v},.55)`; cut.fillRect(x, y, r * 1.6, r); }
+    for (let i = 0; i < 260; i++) { const x = rnd() * W, y = rnd() * H, w = 30 + rnd() * 160; glaze.fillStyle = `rgba(${rnd() < .5 ? '255,255,255' : '40,40,40'},${.05 + rnd() * .09})`; const h = 1 + rnd() * 5; glaze.fillRect(x, y, w, h); tone.fillStyle = `rgba(${rnd() < .5 ? '74,44,30' : '8,4,3'},.16)`; tone.fillRect(x, y, w, h); }
+    const groove = (y, w) => { cut.fillStyle = '#1c1c1c'; cut.fillRect(0, y, W, w); cut.fillStyle = '#c4c4c4'; cut.fillRect(0, y - 2, W, 2); glaze.fillStyle = '#e6e6e6'; glaze.fillRect(0, y, W, w); tone.fillStyle = '#7d5038'; tone.fillRect(0, y + 1, W, w - 2); };
+    const teeth = (top, foot, n) => {
+      const step = W / n;
+      for (const [g, c, w, d] of [[cut, '#c0c0c0', 2, -2], [cut, '#181818', 4, 0], [glaze, '#ececec', 4, 0], [tone, '#7d5038', 2.4, 0]]) {
+        g.strokeStyle = c; g.lineWidth = w; g.beginPath();
+        for (let k = 0; k <= n; k++) { g.moveTo(k * step - step / 2, foot + d); g.lineTo(k * step, top + d); g.lineTo(k * step + step / 2, foot + d); g.moveTo(k * step - step / 4, foot + d); g.lineTo(k * step, (top + foot) / 2 + d); g.lineTo(k * step + step / 4, foot + d); }
+        g.stroke();
+      }
+    };
+    groove(at(.3), 4); teeth(at(.27), at(.06), 40); groove(at(.04), 4);
+    groove(at(1.02), 4); groove(at(.98), 4); teeth(at(.95), at(.78), 16); groove(at(.76), 4); groove(at(1.42), 4); groove(at(-.68), 4); groove(at(-.74), 4);
+    const skin = g => { const t = new CanvasTexture(g.canvas); t.anisotropy = 8; return t; };
+    const paint = skin(tone); paint.colorSpace = SRGBColorSpace;
+    pot.add(new Mesh(new LatheGeometry(body, 72), clay({ side: DoubleSide, color: 0xffffff, map: paint, bumpMap: skin(cut), bumpScale: 2.2, roughnessMap: skin(glaze), roughness: .78 })));
     // A woven tibeb border around the belly, in the accent colors.
     const c = document.createElement('canvas'); c.width = 2304; c.height = 140; const x = c.getContext('2d');
     x.fillStyle = '#fff'; x.fillRect(0, 0, 2304, 140);
     if (weave.naturalWidth) for (let k = 0; k < 6; k++) x.drawImage(weave, k * 384, 0, 384, 140);
     const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8;
     const band = body.filter(p => p.y > -.56 && p.y < -.2).map(p => new Vector2(p.x + .012, p.y));
-    pot.add(new Mesh(new LatheGeometry(band, 56), clay({ color: 0xffffff, map: t, roughness: .7, clearcoat: .15 })));
+    // Fold both edges in so the cloth lies on the clay.
+    band.unshift(new Vector2(band[0].x - .03, band[0].y - .004)); band.push(new Vector2(band[band.length - 1].x - .03, band[band.length - 1].y + .004));
+    pot.add(new Mesh(new LatheGeometry(band, 72), clay({ color: 0xffffff, map: t, roughness: .7, clearcoat: .15 })));
+    const grit = skin(cut); grit.repeat.set(1, .12); grit.offset.set(0, .44);
     const tube = (pts, r, taper) => {
-      const curve = new CatmullRomCurve3(pts.map(p => new Vector3(...p))), g = new TubeGeometry(curve, 36, r, 14), q = g.attributes.position, v = new Vector3(), m = new Vector3();
-      if (taper) for (let i = 0; i < q.count; i++) { const k = Math.floor(i / 15) / 36; curve.getPointAt(k, m); v.fromBufferAttribute(q, i).sub(m).multiplyScalar(1 + (taper - 1) * k).add(m); q.setXYZ(i, v.x, v.y, v.z); }
-      g.computeVertexNormals(); return new Mesh(g, clay({ side: DoubleSide }));
+      const curve = new CatmullRomCurve3(pts.map(p => new Vector3(...p))), g = new TubeGeometry(curve, 36, r, 20), q = g.attributes.position, v = new Vector3(), m = new Vector3();
+      if (taper) for (let i = 0; i < q.count; i++) { const k = Math.floor(i / 21) / 36; curve.getPointAt(k, m); v.fromBufferAttribute(q, i).sub(m).multiplyScalar(1 + (taper - 1) * k).add(m); q.setXYZ(i, v.x, v.y, v.z); }
+      g.computeVertexNormals(); return new Mesh(g, clay({ side: DoubleSide, bumpMap: grit, bumpScale: 1.4 }));
     };
     pot.add(tube([[.56, .14, 0], [.86, .36, 0], [1.02, .66, 0], [1.2, .92, 0]], .13, .6));
-    pot.add(tube([[-.2, 1.12, 0], [-.62, 1.2, 0], [-.94, .86, 0], [-1, .36, 0], [-.8, -.02, 0]], .085));
-    // The straw ring it stands on.
-    const straw = new MeshStandardMaterial({ color: 0xdda33a, roughness: .85, envMap: pot.userData.env, envMapIntensity: .5 }); straw.onBeforeCompile = clay({}).onBeforeCompile;
-    const ring = new TorusGeometry(.56, .15, 12, 90); { const q = ring.attributes.position; for (let i = 0; i < q.count; i++) { const a = Math.atan2(q.getY(i), q.getX(i)), z = q.getZ(i), k = 1 + .035 * Math.sin(a * 44 + z * 34); q.setXYZ(i, q.getX(i) * k, q.getY(i) * k, z * k); } ring.computeVertexNormals(); }
-    const r = new Mesh(ring, straw); r.rotation.x = Math.PI / 2; r.position.y = -1.06; pot.add(r);
+    pot.add(tube([[-.1, 1.1, 0], [-.62, 1.2, 0], [-.94, .86, 0], [-1, .36, 0], [-.8, -.02, 0]], .085));
+    // The coiled straw ring it stands on: three ropes of grass, each wrapped stitch by stitch, some of them dyed.
+    const dyes = ['#dda33a', '#dda33a', '#dda33a', '#c98a26', '#e4572e', '#f3dcae', '#26407f', '#0f6a4c'].map(c => new Color(c));
+    const straw = new MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: .8, envMap: pot.userData.env, envMapIntensity: .55 }); straw.onBeforeCompile = clay({}).onBeforeCompile;
+    [[.5, .085, -.985, 58], [.585, .09, -1.075, 66], [.6, .095, -1.2, 68]].forEach(([R, r, y, n], row) => {
+      const g = new TorusGeometry(R, r, 10, n * 6), q = g.attributes.position, tint = new Float32Array(q.count * 3);
+      for (let i = 0; i < q.count; i++) {
+        const X = q.getX(i), Y = q.getY(i), Z = q.getZ(i), a = Math.atan2(Y, X), out = Math.hypot(X, Y) - R, lean = Math.atan2(Z, out) * .11;
+        const u = mod((a / (Math.PI * 2)) * n + lean * 2 + .001, n), f = u % 1, k = 1 + .17 * (Math.sqrt(Math.sin(f * Math.PI)) - .75), id = Math.floor(u);
+        const d = R + out * k; q.setXYZ(i, Math.cos(a) * d, Math.sin(a) * d, Z * k);
+        const step = id % 11, c = dyes[row === 1 && step < 2 ? 4 : row === 1 && step === 5 ? 6 : row === 2 && step === 8 ? 7 : row === 0 && step === 3 ? 5 : id % 4], shade = .62 + .38 * Math.sin(f * Math.PI);
+        tint.set([c.r * shade, c.g * shade, c.b * shade], i * 3);
+      }
+      g.setAttribute('color', new BufferAttribute(tint, 3)); g.computeVertexNormals();
+      const m = new Mesh(g, straw); m.rotation.x = Math.PI / 2; m.position.y = y; pot.add(m);
+    });
   }
   scene.add(pot);
   const sun = new DirectionalLight(0xffffff, 2.2); sun.position.set(-4, 6, 6); scene.add(sun);
@@ -170,16 +209,10 @@ export function createScene(canvas, images, on) {
       out[0] = x; out[1] = y; out[2] = -.02 + Math.exp(-(dx * dx + dy * dy) * .5) * .38 - (i >= P ? .05 : 0) - .38;
     }
   };
-  // The pot never covers a letter. It takes the largest free spot: after the short second line, after both lines,
-  // or on tall screens under the name.
   const potSpot = { x: 0, y: 0, size: .158, ribbon: 0, room: 9 };
   function placePot() {
-    const { first, second, right, size: s, head, foot, pad, rem } = name, end = H - document.querySelector('footer.bar').offsetHeight - rem * .3, k = TALL * .8 / H, edge = W - pad * .6, gap = s * .14;
-    const hero = document.querySelector('.hero'), acts = hero.querySelector('.acts'), low = x => hero.offsetLeft + acts.offsetLeft + acts.offsetWidth > x ? Math.min(end, foot + acts.offsetTop - rem * .5) : end;
-    const spots = [[right[1] + gap, edge, first + gap, low(right[1] + gap)], [right[0] + gap, edge, head, low(right[0] + gap)]]; if (phone) spots.push([pad, W - pad, second + gap, foot - rem * 1.5]);
-    let best = null;
-    for (const [x0, x1, y0, y1] of spots) { const size = Math.min((y1 - y0) / 3, (x1 - x0) / 2.55, H * .2); if (!best || size > best.size) best = { size, x: (x0 + x1) / 2, y: (y0 + y1) / 2 }; }
-    const size = Math.max(best.size, 0) * k; potSpot.size = size / TALL; potSpot.x = (best.x - W / 2) * k - size * .14; potSpot.y = (H / 2 - best.y) * k - size * .2;
+    const { first, second, size: s, foot, rem } = name, k = TALL * .8 / H, best = potRoom(name, W, H);
+    const size = best.size * k; potSpot.size = size / TALL; potSpot.x = (best.x - W / 2) * k - size * .14; potSpot.y = (H / 2 - best.y) * k - size * .2;
     // On tall screens the row of cards sits between the name and the text, and gets smaller before it touches the text.
     const upper = second - s * .3, room = foot - rem - upper; potSpot.room = room * 1.24 * TALL / H * .72;
     potSpot.ribbon = (H / 2 - (phone ? Math.min(second + s * 1.15, upper + room * .5) : (first + second - s * .73) / 2 + s * .1)) * 1.24 * TALL / H;
@@ -248,7 +281,8 @@ export function createScene(canvas, images, on) {
   }
 
   // ---------- loop ----------
-  let slow = 0, frames = 0, spent = 0;
+  let slow = 0, frames = 0, spent = 0, before = '', rest = 0;
+  const still = () => ((view === 'hero' || view === 'slider') && !calm) || open !== null ? performance.now() : [pos, unweave, ptr.sx * Math.max(weight.grid, weight.hero), ptr.sy * Math.max(weight.grid, weight.hero), ...Object.values(weight), ...cards.map(c => c.over)].map(n => n.toFixed(4)).join();
   function frame(now) {
     if (!running) return;
     const ms = Math.min(now - last, 150); last = now;
@@ -256,7 +290,8 @@ export function createScene(canvas, images, on) {
     if (ms > 0) { spent += ms; if (++frames === 45) { const avg = spent / 45; if (avg > 24 && quality > .55) { if (++slow > 1) { quality *= .82; slow = 0; resize(); } } else slow = 0; frames = spent = 0; } }
     // Small fixed bites, so the threads stay calm and everything takes the same time on slow and fast screens.
     for (let left = ms / 1000; left > 0; left -= 1 / 40) step(Math.min(left, 1 / 40));
-    draw();
+    // In the spiral and the grid nothing moves until someone does something, so nothing is drawn either.
+    const at = still(); if (at !== before || rest < 3) { rest = at === before ? rest + 1 : 0; before = at; draw(); }
     requestAnimationFrame(frame);
   }
   function step(dt) {
@@ -302,9 +337,11 @@ export function createScene(canvas, images, on) {
 
   const api = {
     get view() { return view; }, get pos() { return pos; }, count: P, N,
-    resize() { resize(); if (!running) { step(0); draw(); } },
-    theme(b, l, dark) { bg.set(b).convertLinearToSRGB(); line.set(l).convertLinearToSRGB(); quadU.dark.value.set(dark).convertLinearToSRGB(); if (!running) { step(0); draw(); } },
-    start() { if (!running) { running = true; last = performance.now(); frames = spent = 0; requestAnimationFrame(frame); } },
+    resize() { resize(); rest = 0; if (!running) { step(0); draw(); } },
+    theme(b, l, dark) { bg.set(b).convertLinearToSRGB(); line.set(l).convertLinearToSRGB(); quadU.dark.value.set(dark).convertLinearToSRGB(); rest = 0; if (!running) { step(0); draw(); } },
+    // A sharper cover has arrived. Its thumbnail makes room.
+    picture(i, img) { const old = textures[i], t = sharp(new Texture(img)); if (img instanceof ImageBitmap) t.flipY = false; textures[i] = t; cards.forEach(c => { if (c.i % P === i) c.u.map.value = t; }); renderer.initTexture(t); old.dispose(); rest = 0; if (!running) draw(); },
+    start() { rest = 0; if (!running) { running = true; last = performance.now(); frames = spent = 0; requestAnimationFrame(frame); } },
     stop() { running = false; },
     go(v, jump) { if (v === view) return; if (view === 'hero') { goal = pos = Math.round(drift); } view = v; if (jump) { for (const n in weight) weight[n] = n === v ? 1 : 0; unweave = v === 'hero' ? 0 : 1; } },
     push(delta) { goal += delta; lastInput = performance.now(); },
@@ -319,7 +356,7 @@ export function createScene(canvas, images, on) {
     unhover() { hot = -1; },
     // Fly a card out to the exact spot where the page shows its cover.
     open(p, top, height, at, done) {
-      let best = null; const c0 = at !== undefined ? hit(at[0], at[1]) : null;
+      let best = null; const c0 = at ? hit(at[0], at[1]) : null;
       if (c0 && c0.i % P === p) best = c0; else for (const c of cards) if (c.i % P === p && (!best || Math.abs(c.d) < Math.abs(best.d))) best = c;
       open = best.i; coverTop = top; coverH = height / H; openTo = 1; opened = done; hot = -1; if (weight.grid < .5) goal = pos + best.d;
     },
