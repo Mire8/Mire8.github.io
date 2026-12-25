@@ -14,6 +14,7 @@ Flutter and Odoo developer in Addis Ababa, Ethiopia. Looking for a Flutter or Od
 
 ## Certificates
 
+- Odoo Technical Diploma, LATAM educational program, 23 December 2026, no. 0001289488, score 96.51%
 - Odoo 19 Functional, 19 December 2026, no. 0001287739, score 92.5%
 - Odoo 18 Functional, 26 December 2025, no. 0000984910
 - Google Certified Associate Android Developer, June 2021 to June 2024, no. 2255
@@ -31,7 +32,7 @@ Flutter and Odoo developer in Addis Ababa, Ethiopia. Looking for a Flutter or Od
 - [M-Pesa and Chapa in Odoo](https://mire8.github.io/payments/): how the payment modules work, with a model to try
 - [Tarik](https://mire8.github.io/tarik/): the streaming app
 - [Odoo 18 for Ethiopia](https://mire8.github.io/odoo/): tax rules and invoices, with a till to try
-- [Odoo certificates](https://mire8.github.io/certificates/): versions 18 and 19
+- [Odoo certificates](https://mire8.github.io/certificates/): two functional, one technical
 - [Baynetu](https://mire8.github.io/baynetu/): planner for social media posts, still being built
 - [medb](https://mire8.github.io/medb/): betting site design, with a demo to try
 - [Gebeya](https://mire8.github.io/gebeya/): shop app concept

@@ -1,5 +1,9 @@
 # Changelog
 
+## 25 December 2026
+
+- My Odoo technical diploma is on the certificates page, the profile and the three CVs
+
 ## 24 December 2026
 
 Every page has its own address now, such as `/tarik/` or `/odoo/`, with its own title, description and preview picture. Old links like `/#tarik` and `/#cv-odoo` still work.

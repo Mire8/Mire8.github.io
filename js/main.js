@@ -1,6 +1,6 @@
 import { $, $$, calm, wait, root, body, ROOT, keep, addis } from './kit.js';
 import { LANGS, lang, t, onLang, setLang, firstLang, learn } from './lang.js';
-import { PLACES, WORK, VIEWS } from './places.js?v=4';
+import { PLACES, WORK, VIEWS } from './places.js?v=5';
 
 // Every page is its own file. Moving around fetches the next one and swaps it in, so the address in the bar
 // always opens the same page again. Links are made absolute first, because the address changes underneath them.
@@ -225,7 +225,7 @@ if (page) { const el = $('.page'); words(el); reveal(el); frame(el); extra(page)
 else {
   const to = parse(location.href); tidy(to);
   const first = to.id ? bring(to.id).catch(() => null) : null;
-  stage = await (await import('./home.js?v=4')).open({ go, view: to.view, page: to.id });
+  stage = await (await import('./home.js?v=5')).open({ go, view: to.view, page: to.id });
   paint(root.dataset.theme);
   if (first) { const el = await first; if (el) show(el); else location.assign(to.url); }
   stage.ready();
