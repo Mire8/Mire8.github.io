@@ -1,6 +1,6 @@
 import { $, $$, calm, wait, root, body, ROOT, keep, addis } from './kit.js';
 import { LANGS, lang, t, onLang, setLang, firstLang, learn } from './lang.js';
-import { PLACES, WORK, VIEWS } from './places.js';
+import { PLACES, WORK, VIEWS } from './places.js?v=4';
 
 // Every page is its own file. Moving around fetches the next one and swaps it in, so the address in the bar
 // always opens the same page again. Links are made absolute first, because the address changes underneath them.
@@ -84,16 +84,21 @@ function parse(url) {
 const tidy = to => { if (to.old) try { history.replaceState(null, '', to.url); } catch { /* some embedded windows block this */ } };
 
 // Working models and forms only load on their own page.
-const EXTRA = ['payments', 'odoo', 'certificates', 'profile', 'contact', 'cv'];
+const EXTRA = ['payments', 'odoo', 'certificates', 'medb', 'profile', 'contact', 'cv'];
 const extra = id => { if (EXTRA.includes(id)) import(`./pages/${id}.js`).catch(err => console.warn('That part did not load.', err)); };
 const files = new Map();
 function fetchPage(id) {
   if (!files.has(id)) files.set(id, fetch(`${ROOT}${id}/index.html`).then(r => { if (!r.ok) throw new Error(`No ${id}`); return r.text(); }).catch(err => { files.delete(id); throw err; }));
   return files.get(id);
 }
+// The front page only carries its own styles. The rest comes with the first page somebody opens, without the fonts, which are there already.
+let styles = $('link[rel=stylesheet]') && Promise.resolve();
+const dress = () => styles ||= fetch(`${ROOT}css/style.css`).then(r => { if (!r.ok) throw new Error('No styles'); return r.text(); }).then(css => {
+  const s = document.createElement('style'); s.textContent = css.replace(/@font-face\{[^}]*\}/g, '').replaceAll('../', ROOT); document.head.append(s);
+}).catch(err => { styles = null; throw err; });
 async function bring(id) {
   const here = $(`#p-${id}`); if (here) return here;
-  const html = await fetchPage(id), el = document.adoptNode($('.page', new DOMParser().parseFromString(html, 'text/html')));
+  const [html] = await Promise.all([fetchPage(id), dress()]), el = document.adoptNode($('.page', new DOMParser().parseFromString(html, 'text/html')));
   absolute(el, `${ROOT}${id}/`); el.hidden = true; pages.append(el); learn(el); words(el); tick(); ahead(); frame(el); extra(id);
   const cover = $('.cover', el), w = WORK.find(x => x.id === id); if (cover && w) cover.style.background = `url("${w.thumb}") ${w.at} / cover`; // loaded already, so a slow connection never shows an empty cover
   return el;
@@ -220,7 +225,7 @@ if (page) { const el = $('.page'); words(el); reveal(el); frame(el); extra(page)
 else {
   const to = parse(location.href); tidy(to);
   const first = to.id ? bring(to.id).catch(() => null) : null;
-  stage = await (await import('./home.js')).open({ go, view: to.view, page: to.id });
+  stage = await (await import('./home.js?v=4')).open({ go, view: to.view, page: to.id });
   paint(root.dataset.theme);
   if (first) { const el = await first; if (el) show(el); else location.assign(to.url); }
   stage.ready();
