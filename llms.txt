@@ -32,7 +32,7 @@ Flutter and Odoo developer in Addis Ababa, Ethiopia. Looking for a Flutter or Od
 - [Tarik](https://mire8.github.io/tarik/): the streaming app
 - [Odoo 18 for Ethiopia](https://mire8.github.io/odoo/): tax rules and invoices, with a till to try
 - [Odoo certificates](https://mire8.github.io/certificates/): versions 18 and 19
-- [Baynetu](https://mire8.github.io/baynetu/): planner for social media posts, still being built
+- [Baynetu](https://mire8.github.io/baynetu/): planner for social media posts, still being built, with [a demo](https://baynetu.onrender.com)
 - [medb](https://mire8.github.io/medb/): betting site design, with a demo to try
 - [Gebeya](https://mire8.github.io/gebeya/): shop app concept
 - [Fetan](https://mire8.github.io/fetan/): food delivery concept
