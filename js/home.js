@@ -1,7 +1,7 @@
 import { COLS, SLACK, drawName, potRoom } from './name.js';
 import { $, $$, calm, wait, root, body, ROOT, small } from './kit.js';
 import { t } from './lang.js';
-import { WORK, VIEWS } from './places.js?v=4';
+import { WORK, VIEWS } from './places.js?v=5';
 
 // The first screen: loading, the 3D scene and the two ways to look at the work.
 const canvas = $('#gl'), cursor = $('#cursor'), peek = $('#peek'), langList = $('#lang-list'), menu = $('#menu');
@@ -53,7 +53,7 @@ export async function open({ go, view: wanted, page }) {
     const font = Promise.race([document.fonts.load('880 40px Display'), wait(2500)]);
     let done = 0; const count = p => p.then(v => { done++; return v; });
     const sheet = new Image(); sheet.src = `${ROOT}img/covers.webp?v=4`;
-    const parts = [count(sheet.decode()), ...(now ? [count(import('./scene.js?v=4')), count(import('./vendor/three.min.js'))] : [])], total = parts.length;
+    const parts = [count(sheet.decode()), ...(now ? [count(import('./scene.js?v=5')), count(import('./vendor/three.min.js'))] : [])], total = parts.length;
     theSheet = sheet; parts.forEach(p => p.catch(() => {}));
     await font; fit(); addEventListener('resize', fit);
     let again = null; try { again = sessionStorage.getItem('seen'); sessionStorage.setItem('seen', '1'); } catch { /* private window */ }
@@ -82,7 +82,7 @@ export async function open({ go, view: wanted, page }) {
     events.forEach(n => addEventListener(n, once, { passive: true }));
     // The files come in quietly, so a slow connection doesn't delay the scene once it's wanted.
     setTimeout(() => {
-      for (const f of ['scene.js?v=4', 'vendor/three.min.js']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = `${ROOT}js/${f}`; l.fetchPriority = 'low'; document.head.append(l); }
+      for (const f of ['scene.js?v=5', 'vendor/three.min.js']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = `${ROOT}js/${f}`; l.fetchPriority = 'low'; document.head.append(l); }
       new Image().src = `${ROOT}img/hem.webp`;
     }, 2500);
   }
@@ -91,7 +91,7 @@ export async function open({ go, view: wanted, page }) {
     return building ||= (async () => {
       try {
         if (!strong()) { later = false; body.classList.add('no-gl'); return; }
-        const [m] = await Promise.all([import('./scene.js?v=4'), import('./vendor/three.min.js')]);
+        const [m] = await Promise.all([import('./scene.js?v=5'), import('./vendor/three.min.js')]);
         const g = m.createScene(canvas, { sheet: theSheet, focus: WORK.map(p => p.focus), active: onActive });
         const was = colors(), size = [innerWidth, innerHeight];
         await g.prepare(...was); gl = g; later = false; clear();
